@@ -475,6 +475,26 @@
   .toast-error { background: var(--peach); }
   .toast-info { background: var(--blue); }
 
+  .api-folder-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .api-folder-card {
+    border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .api-folder-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+  .api-folder-ico {
+    width: 38px; height: 38px; border: 2px solid var(--ink); border-radius: 7px;
+    background: #FFFFFF; box-shadow: 2px 2px 0 var(--ink);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .api-folder-ico svg { width: 22px; height: 22px; display: block; }
+  .api-folder-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; padding: 12px 14px; border: var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); margin-bottom: 12px;
+  }
+  @media (max-width: 1080px) { .api-folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .api-folder-grid { grid-template-columns: 1fr; } }
   /* Responsive */
   @media (max-width: 1080px) {
     .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1045,16 +1065,7 @@
               </div>
               <button type="button" id="btnAddDlApi" class="btn btn-mint btn-sm">+ Tambah API</button>
             </div>
-            <div class="card card-flat tone-cream mb-12">
-              <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Provider Otomatis Bawaan (Siap Pakai Tanpa Perlu Tambah Manual):</div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <span class="badge badge-aqua">Izuka AIO v2 (TikTok, IG, FB, X, Pinterest, AIO)</span>
-                <span class="badge badge-peach">Izuka (YT MP4 — fallback, rawan 403 IP-lock)</span>
-                <span class="badge badge-mint">5 Server YT MP3 Bawaan</span>
-              </div>
-              <div class="form-hint mt-6">Klik <strong>+ Tambah API</strong> di kanan atas jika ingin menambah / menimpa API baru (misal provider MP4 tanpa IP-lock, PDF, atau kategori custom).</div>
-            </div>
-            <div id="dlApiList" class="grid-2"></div>
+            <div id="dlApiList"></div>
           </div>
         </section>
 
@@ -1184,6 +1195,7 @@
     pins: [],
     pinLogs: { onlineItems: [], offlineItems: [], onlineCount: 0, offlineCount: 0 },
     dlApis: [],
+    dlFolderOpen: '',
     maintenance: {
       enabled: false,
       title: 'Sedang Maintenance',
@@ -1718,20 +1730,79 @@
     box.innerHTML = html;
   }
 
+  var API_LOGOS = {
+    youtube: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF3B30" stroke="#1A1A2E" stroke-width="1.8"/><polygon points="10,8.5 16,12 10,15.5" fill="#FFFFFF"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1A1A2E"/><path d="M13.5 6v8.2a2.6 2.6 0 1 1-2.1-2.55" stroke="#25F4EE" stroke-width="2" stroke-linecap="round" transform="translate(-0.7,0)"/><path d="M13.5 6v8.2a2.6 2.6 0 1 1-2.1-2.55" stroke="#FE2C55" stroke-width="2" stroke-linecap="round" transform="translate(0.7,0)"/><path d="M13.5 6c.4 1.9 1.6 3.1 3.5 3.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M13.5 6v8.2a2.6 2.6 0 1 1-2.1-2.55" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="#FFB3D9" stroke="#1A1A2E" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="#1A1A2E" stroke-width="2" fill="#FFF"/><circle cx="17.2" cy="6.8" r="1.2" fill="#1A1A2E"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" stroke="#1A1A2E" stroke-width="1.8"/><path d="M13.4 21v-7.5h2.4l.4-2.8h-2.8V9c0-.8.3-1.4 1.4-1.4h1.5V5.1c-.7-.1-1.5-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v1.9H8v2.8h2.2V21h3.2z" fill="#FFFFFF"/></svg>',
+    twitter: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1A1A2E"/><path d="M6.8 6.5h2.8l3.1 4.2 3.5-4.2h1.6l-4.4 5.2 4.7 5.8h-2.8l-3.4-4.5-3.8 4.5H6.5l4.6-5.4-4.3-5.6z" fill="#FFFFFF"/></svg>',
+    pinterest: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E60023" stroke="#1A1A2E" stroke-width="1.8"/><path d="M12.2 6.8c-3.1 0-4.9 2.1-4.9 4.4 0 1.1.6 2.4 1.6 2.8.2.1.3 0 .3-.2l.3-1.1c0-.1 0-.2-.1-.3-.3-.4-.6-1-.6-1.7 0-1.7 1.3-3.1 3.3-3.1 1.8 0 3 1.1 3 2.7 0 2-.9 3.6-2.2 3.6-.7 0-1.2-.6-1.1-1.3.2-.8.6-1.7.6-2.3 0-.5-.3-1-.9-1-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-.9 3.8c-.2.9-.1 2.2 0 2.3h.1c.1-.1.9-1.1 1.1-2.1l.4-1.6c.3.5 1 .9 1.8.9 2.4 0 4.1-2.1 4.1-4.9 0-2.6-2.2-4.6-4.9-4.6z" fill="#FFFFFF"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.8"/><path d="M9.8 14.2a3.2 3.2 0 0 0 4.5 0l2.1-2.1a3.2 3.2 0 0 0-4.5-4.5l-1 1M14.2 9.8a3.2 3.2 0 0 0-4.5 0l-2.1 2.1a3.2 3.2 0 0 0 4.5 4.5l1-1" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+
+  var API_FOLDER_META = {
+    MP3: { label: 'YouTube MP3', tone: 'tone-mint', logo: 'youtube' },
+    MP4: { label: 'YouTube MP4', tone: 'tone-peach', logo: 'youtube' },
+    TIKTOK: { label: 'TikTok', tone: 'tone-aqua', logo: 'tiktok' },
+    INSTAGRAM: { label: 'Instagram', tone: 'tone-pink', logo: 'instagram' },
+    FACEBOOK: { label: 'Facebook', tone: 'tone-blue', logo: 'facebook' },
+    TWITTER: { label: 'X / Twitter', tone: 'tone-cream', logo: 'twitter' },
+    PINTEREST: { label: 'Pinterest', tone: 'tone-peach', logo: 'pinterest' },
+    AIO: { label: 'AIO / Lainnya', tone: 'tone-lilac', logo: 'link' },
+    PDF: { label: 'PDF', tone: 'tone-yellow', logo: 'link' }
+  };
+
+  function getApiFolderMeta(kat) {
+    var up = String(kat || 'LAINNYA').toUpperCase();
+    return API_FOLDER_META[up] || { label: up, tone: 'tone-cream', logo: 'link' };
+  }
+
   function renderDlApis() {
     var box = $('dlApiList');
     if (!box) return;
     if (!state.dlApis.length) {
-      box.innerHTML = '<div class="empty-box" style="grid-column:1/-1;"><div class="empty-title">BELUM ADA API DOWNLOADER</div><div class="form-hint">Klik + Tambah API untuk menambahkan provider baru.</div></div>';
+      box.innerHTML = '<div class="empty-box"><div class="empty-title">BELUM ADA API DOWNLOADER</div><div class="form-hint">Klik + Tambah API untuk menambahkan provider baru.</div></div>';
       return;
     }
-    var html = '';
-    for (var i = 0; i < state.dlApis.length; i++) {
-      var a = state.dlApis[i];
-      var isAct = a.status === 'Aktif';
-      html +=
-        '<div class="card card-flat' + (isAct ? '' : ' tone-cream') + '" style="display:flex;flex-direction:column;gap:8px;' + (isAct ? '' : 'opacity:0.78;') + '">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+
+    // Kelompokkan per folder/kategori
+    var groups = {};
+    var orderPref = ['MP3', 'MP4', 'TIKTOK', 'INSTAGRAM', 'FACEBOOK', 'TWITTER', 'PINTEREST', 'AIO', 'PDF'];
+    for (var gi = 0; gi < state.dlApis.length; gi++) {
+      var ga = state.dlApis[gi];
+      var gk = String(ga.kategori || 'LAINNYA').toUpperCase();
+      if (!groups[gk]) groups[gk] = [];
+      groups[gk].push(ga);
+    }
+    var gKeys = [];
+    for (var pi = 0; pi < orderPref.length; pi++) { if (groups[orderPref[pi]]) gKeys.push(orderPref[pi]); }
+    Object.keys(groups).sort().forEach(function(k) { if (gKeys.indexOf(k) === -1) gKeys.push(k); });
+
+    // Jika sedang membuka 1 folder platform
+    var cur = state.dlFolderOpen;
+    if (cur && groups[cur]) {
+      var fm = getApiFolderMeta(cur);
+      var arr = groups[cur];
+      var actCnt = 0;
+      for (var ai = 0; ai < arr.length; ai++) { if (arr[ai].status === 'Aktif') actCnt++; }
+      var html =
+        '<div class="api-folder-head ' + fm.tone + '">' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-sm" data-act="close-api-folder">&larr; Semua Folder</button>' +
+            '<span class="api-folder-ico">' + (API_LOGOS[fm.logo] || API_LOGOS.link) + '</span>' +
+            '<div>' +
+              '<div style="font-family:\'Silkscreen\',monospace;font-size:12.5px;">' + esc(fm.label) + '</div>' +
+              '<div class="form-hint" style="color:var(--ink-soft);">' + actCnt + ' Aktif dari ' + arr.length + ' API</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-mint btn-sm" data-act="add-api-in-folder" data-id="' + esc(cur) + '">+ Tambah API ' + esc(cur) + '</button>' +
+        '</div>' +
+        '<div class="grid-2">';
+      for (var i = 0; i < arr.length; i++) {
+        var a = arr[i];
+        var isAct = a.status === 'Aktif';
+        html +=
+          '<div class="card card-flat' + (isAct ? '' : ' tone-cream') + '" style="display:flex;flex-direction:column;gap:8px;' + (isAct ? '' : 'opacity:0.78;') + '">' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
               '<span class="badge badge-pixel badge-aqua">' + esc(a.kategori || 'MP3') + '</span>' +
               '<span class="badge ' + (isAct ? 'badge-mint' : 'badge-peach') + '">' + esc(a.status) + '</span>' +
@@ -1739,19 +1810,45 @@
               (a.builtinKey ? '<span class="badge badge-yellow">Bawaan</span>' : '') +
               (a.hasCustomHeader ? '<span class="badge badge-lilac">API Key</span>' : '') +
             '</div>' +
+            '<div class="item-title">' + esc(a.nama) + '</div>' +
+            '<div class="form-hint mono" style="word-break:break-all;">' + esc(a.endpointUrl || ('builtin:' + a.builtinKey)) + '</div>' +
+            '<div class="form-hint">' + esc(a.headerHint || 'Tanpa header tambahan') + '</div>' +
+            '<div class="item-actions" style="margin-top:auto;">' +
+              '<button type="button" class="btn btn-sm ' + (isAct ? 'btn-cream' : 'btn-mint') + '" data-act="toggle-api" data-id="' + esc(a.id) + '">' + (isAct ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +
+              '<button type="button" class="btn btn-sm btn-blue" data-act="test-api" data-id="' + esc(a.id) + '">Tes</button>' +
+              '<button type="button" class="btn btn-sm btn-primary" data-act="edit-api" data-id="' + esc(a.id) + '">Edit</button>' +
+              '<button type="button" class="btn btn-sm btn-danger" data-act="del-api" data-id="' + esc(a.id) + '">Hapus</button>' +
+            '</div>' +
+          '</div>';
+      }
+      html += '</div>';
+      box.innerHTML = html;
+      return;
+    }
+    state.dlFolderOpen = '';
+
+    // Root view: Grid Folder per Platform/Kategori
+    var fHtml = '<div class="api-folder-grid">';
+    for (var fk = 0; fk < gKeys.length; fk++) {
+      var k = gKeys[fk];
+      var list = groups[k];
+      var meta = getApiFolderMeta(k);
+      var onN = 0;
+      for (var li = 0; li < list.length; li++) { if (list[li].status === 'Aktif') onN++; }
+      fHtml +=
+        '<div class="api-folder-card ' + meta.tone + '" data-act="open-api-folder" data-id="' + esc(k) + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span class="api-folder-ico">' + (API_LOGOS[meta.logo] || API_LOGOS.link) + '</span>' +
+            '<span class="badge ' + (onN > 0 ? 'badge-mint' : 'badge-peach') + '">' + onN + '/' + list.length + ' Aktif</span>' +
           '</div>' +
-          '<div class="item-title">' + esc(a.nama) + '</div>' +
-          '<div class="form-hint mono" style="word-break:break-all;">' + esc(a.endpointUrl || ('builtin:' + a.builtinKey)) + '</div>' +
-          '<div class="form-hint">' + esc(a.headerHint || 'Tanpa header tambahan') + '</div>' +
-          '<div class="item-actions" style="margin-top:auto;">' +
-            '<button type="button" class="btn btn-sm ' + (isAct ? 'btn-cream' : 'btn-mint') + '" data-act="toggle-api" data-id="' + esc(a.id) + '">' + (isAct ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +
-            '<button type="button" class="btn btn-sm btn-blue" data-act="test-api" data-id="' + esc(a.id) + '">Tes</button>' +
-            '<button type="button" class="btn btn-sm btn-primary" data-act="edit-api" data-id="' + esc(a.id) + '">Edit</button>' +
-            '<button type="button" class="btn btn-sm btn-danger" data-act="del-api" data-id="' + esc(a.id) + '">Hapus</button>' +
+          '<div>' +
+            '<div style="font-family:\'Silkscreen\',monospace;font-size:12px;">' + esc(meta.label) + '</div>' +
+            '<div class="form-hint" style="color:var(--ink-soft);">' + list.length + ' API tersimpan &bull; Klik untuk buka</div>' +
           '</div>' +
         '</div>';
     }
-    box.innerHTML = html;
+    fHtml += '</div>';
+    box.innerHTML = fHtml;
   }
 
   /* Data Loaders */
@@ -1883,13 +1980,14 @@
     });
   }
 
-  function openApiModal(editItem) {
+  function openApiModal(editItem, presetKat) {
     var isEdit = !!editItem;
     var isBuiltin = isEdit && !!editItem.builtinKey;
+    var defKat = isEdit ? editItem.kategori : (presetKat || state.dlFolderOpen || 'MP3');
     var body =
       '<form id="dlApiForm"><div class="form-grid">' +
         '<div class="field form-full"><label for="daNama">Nama API / Layanan *</label><input id="daNama" class="input" required value="' + esc(isEdit ? editItem.nama : '') + '" placeholder="Contoh: Izuka (YT MP4)"></div>' +
-        '<div class="field"><label for="daKat">Kategori / Format * (bebas ketik)</label><input id="daKat" class="input" required list="daKatPresets" value="' + esc(isEdit ? editItem.kategori : 'MP3') + '" placeholder="MP3 / MP4 / PDF"><datalist id="daKatPresets"><option value="MP3"><option value="MP4"><option value="PDF"></datalist></div>' +
+        '<div class="field"><label for="daKat">Kategori / Folder * (bebas ketik)</label><input id="daKat" class="input" required list="daKatPresets" value="' + esc(defKat) + '" placeholder="MP3 / MP4 / TIKTOK / PDF"><datalist id="daKatPresets"><option value="MP3"><option value="MP4"><option value="TIKTOK"><option value="INSTAGRAM"><option value="FACEBOOK"><option value="TWITTER"><option value="PINTEREST"><option value="AIO"><option value="PDF"></datalist></div>' +
         '<div class="field"><label for="daStatus">Status</label><select id="daStatus" class="select"><option value="Aktif"' + (!isEdit || editItem.status === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (isEdit && editItem.status === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>' +
         '<div class="field form-full"><label for="daEndpoint">Endpoint URL ' + (isBuiltin ? '(opsional untuk bawaan)' : '*') + '</label><input id="daEndpoint" class="input mono" ' + (isBuiltin ? '' : 'required ') + 'type="url" value="' + esc(isEdit ? (editItem.endpointUrl || '') : '') + '" placeholder="https://my.izuka-api.xyz/api/downloader/ytmp4"></div>' +
         '<div class="field"><label for="daMethod">Method HTTP</label><select id="daMethod" class="select"><option value="GET"' + (!isEdit || editItem.method === 'GET' ? ' selected' : '') + '>GET</option><option value="POST"' + (isEdit && editItem.method === 'POST' ? ' selected' : '') + '>POST</option></select></div>' +
@@ -2176,6 +2274,14 @@
             loadPinsAndLogs();
           });
         });
+      } else if (act === 'open-api-folder') {
+        state.dlFolderOpen = id || '';
+        renderDlApis();
+      } else if (act === 'close-api-folder') {
+        state.dlFolderOpen = '';
+        renderDlApis();
+      } else if (act === 'add-api-in-folder') {
+        openApiModal(null, id || '');
       } else if (act === 'toggle-api') {
         setBtnBusy(actEl, true, '...');
         callGas('toggleApiDownloader', [state.token, id], function(res) {
