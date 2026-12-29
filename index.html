@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFE066">
-  <title>KotakHub DEV — Control &amp; Maintenance Panel</title>
+  <meta name="theme-color" content="#1A1A2E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='%231A1A2E' stroke='%23FFE066' stroke-width='2.5'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%23FFE066'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%238CE99A'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%239AD3FF'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%23FFB3B3'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23FFFFFF' stroke='%231A1A2E' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='%231A1A2E' stroke='%23FFE066' stroke-width='2.5'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%23FFE066'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%238CE99A'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%239AD3FF'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%23FFB3B3'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23FFFFFF' stroke='%231A1A2E' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='%231A1A2E' stroke='%23FFE066' stroke-width='2.5'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%23FFE066'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%238CE99A'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%239AD3FF'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%23FFB3B3'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23FFFFFF' stroke='%231A1A2E' stroke-width='1.5'/%3E%3C/svg%3E">
+  <title>Overview - KotakHub DEV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -27,28 +30,24 @@
     --peach: #FFB3B3;
     --peach-strong: #FF8787;
     --cream: #FFF3BF;
+    --aqua: #8CE8F0;
+    --pink: #FFB3D9;
     --border: 2.5px solid var(--ink);
     --border-lg: 3px solid var(--ink);
     --shadow-sm: 2px 2px 0 var(--ink);
     --shadow: 4px 4px 0 var(--ink);
     --shadow-lg: 6px 6px 0 var(--ink);
-    --radius: 6px;
+    --radius: 7px;
     --font-pixel: 'Silkscreen', monospace;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sidebar-w: 256px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.45;
+    margin: 0; padding: 0; min-height: 100%; max-width: 100%; overflow-x: clip;
+    color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45;
     background-color: var(--canvas);
     background-image:
       linear-gradient(to right, rgba(26, 26, 46, 0.055) 1px, transparent 1px),
@@ -58,67 +57,60 @@
   }
   .hidden { display: none !important; }
   .mono { font-family: var(--font-mono); }
-  .pixel-font { font-family: var(--font-pixel); }
+  .pixel { font-family: var(--font-pixel); }
   .muted { color: var(--ink-muted); }
   .soft { color: var(--ink-soft); }
+  .mt-6 { margin-top: 6px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-0 { margin-bottom: 0; }
+  .mb-8 { margin-bottom: 8px; }
+  .mb-12 { margin-bottom: 12px; }
 
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
-    outline: 3px solid var(--blue-strong);
-    outline-offset: 2px;
+    outline: 3px solid var(--blue-strong); outline-offset: 2px;
   }
 
-  /* Decorative floating pixel squares (matching KotakHub) */
-  .px-bg-float {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-  }
+  /* Pixel Background Floaters */
+  .px-bg-float { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
   .px-floater {
-    position: absolute;
-    border: 2px solid var(--ink);
-    box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.25);
-    border-radius: 3px;
-    animation: pxFloatCube 7s ease-in-out infinite;
+    position: absolute; border: 2px solid var(--ink); border-radius: 3px;
+    box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.22);
+    animation: pxFloat 7.5s ease-in-out infinite;
   }
-  @keyframes pxFloatCube {
+  @keyframes pxFloat {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(8deg); }
+    50% { transform: translateY(-12px) rotate(10deg); }
   }
-  @keyframes mtnGearSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  @keyframes mtnGearSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.72); opacity: 0.45; } }
+  @keyframes tabPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes logoWave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+  @keyframes pxScan {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(220%); }
   }
-  @keyframes mtnPulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(0.75); opacity: 0.45; }
-  }
-  @keyframes pxPopIn {
-    from { opacity: 0; transform: translateY(8px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+
+  /* Colors */
+  .tone-yellow { background: var(--yellow); }
+  .tone-blue { background: var(--blue); }
+  .tone-mint { background: var(--mint); }
+  .tone-lilac { background: var(--lilac); }
+  .tone-peach { background: var(--peach); }
+  .tone-cream { background: var(--cream); }
+  .tone-aqua { background: var(--aqua); }
+  .tone-pink { background: var(--pink); }
+  .tone-dark { background: var(--ink); color: #FFF; }
 
   /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 9px 14px;
-    border: var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 13px;
-    line-height: 1.15;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
-    text-decoration: none;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 14px; border: var(--border); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-weight: 700; font-size: 13px; line-height: 1.15;
+    cursor: pointer; box-shadow: var(--shadow-sm); text-decoration: none; white-space: nowrap;
+    transition: transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.14s ease, background-color 0.14s ease;
   }
   .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: var(--shadow); }
   .btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
@@ -134,53 +126,30 @@
   .btn-danger { background: var(--peach); }
   .btn-danger:hover:not(:disabled) { background: var(--peach-strong); }
   .btn-cream { background: var(--cream); }
+  .btn-dark { background: var(--ink); color: #FFE066; }
   .btn-sm { padding: 6px 10px; font-size: 12px; gap: 5px; }
-  .btn-lg { padding: 13px 18px; font-size: 14px; }
+  .btn-lg { padding: 13px 20px; font-size: 14px; }
   .btn-block { width: 100%; }
 
   /* Cards & Badges */
   .card {
-    background: var(--surface);
-    border: var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 16px;
+    background: var(--surface); border: var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px;
   }
+  .card-flat { box-shadow: var(--shadow-sm); padding: 13px; }
   .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
   }
   .card-title {
-    margin: 0;
-    font-family: var(--font-pixel);
-    font-weight: 400;
-    font-size: 12.5px;
-    line-height: 1.5;
-    letter-spacing: 0.35px;
+    margin: 0; font-family: var(--font-pixel); font-weight: 400;
+    font-size: 12.5px; line-height: 1.5; letter-spacing: 0.35px;
   }
-  .tone-yellow { background: var(--yellow); }
-  .tone-blue { background: var(--blue); }
-  .tone-mint { background: var(--mint); }
-  .tone-lilac { background: var(--lilac); }
-  .tone-peach { background: var(--peach); }
-  .tone-cream { background: var(--cream); }
-
   .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 8px;
-    border: 2px solid var(--ink);
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1.25;
-    background: var(--surface-alt);
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border: 2px solid var(--ink); border-radius: 4px;
+    font-size: 11px; font-weight: 800; line-height: 1.25;
+    background: var(--surface-alt); white-space: nowrap;
   }
   .badge-pixel { font-family: var(--font-pixel); font-weight: 400; font-size: 9.5px; line-height: 1.4; }
   .badge-yellow { background: var(--yellow); }
@@ -188,434 +157,377 @@
   .badge-mint { background: var(--mint); }
   .badge-lilac { background: var(--lilac); }
   .badge-peach { background: var(--peach); }
+  .badge-aqua { background: var(--aqua); }
+  .badge-dark { background: var(--ink); color: #FFE066; }
 
-  .px-icon { width: 16px; height: 16px; flex-shrink: 0; shape-rendering: crispEdges; display: inline-block; }
+  .px-icon { width: 17px; height: 17px; flex-shrink: 0; shape-rendering: crispEdges; display: inline-block; }
 
   /* Forms */
   .field { display: flex; flex-direction: column; gap: 5px; }
   .field label { font-size: 12px; font-weight: 800; color: var(--ink); }
   .input, .textarea, .select {
-    width: 100%;
-    border: var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 9px 11px;
-    box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.16);
+    width: 100%; border: var(--border); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 13.5px; font-weight: 600;
+    padding: 9px 11px; box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.16);
     transition: box-shadow 0.15s ease, background-color 0.15s ease;
   }
-  .input:focus, .textarea:focus, .select:focus {
-    outline: none;
-    background: #FFFDF0;
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .textarea { min-height: 88px; resize: vertical; }
+  .input:focus, .textarea:focus, .select:focus { outline: none; background: #FFFDF0; box-shadow: 3px 3px 0 var(--ink); }
+  .textarea { min-height: 86px; resize: vertical; }
   .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .form-full { grid-column: 1 / -1; }
   .form-hint { font-size: 11.5px; color: var(--ink-muted); margin: 0; line-height: 1.45; }
 
-  /* Toggle Switch */
+  /* Toggle switch */
   .switch-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 12px;
-    border: var(--border);
-    border-radius: var(--radius);
-    background: var(--surface-alt);
-    cursor: pointer;
-    transition: background-color 0.15s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; border: var(--border); border-radius: var(--radius);
+    background: var(--surface-alt); cursor: pointer; transition: background-color 0.15s ease;
   }
   .switch-row:hover { background: var(--cream); }
   .switch-row input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 44px;
-    height: 24px;
-    border: 2px solid var(--ink);
-    border-radius: 5px;
-    background: var(--surface);
-    position: relative;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background-color 0.16s ease;
-    box-shadow: 2px 2px 0 var(--ink);
+    appearance: none; -webkit-appearance: none; width: 44px; height: 24px;
+    border: 2px solid var(--ink); border-radius: 5px; background: var(--surface);
+    position: relative; cursor: pointer; flex-shrink: 0;
+    box-shadow: 2px 2px 0 var(--ink); transition: background-color 0.16s ease;
   }
   .switch-row input[type="checkbox"]::after {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--ink);
-    border-radius: 3px;
-    background: var(--peach);
+    content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+    border: 2px solid var(--ink); border-radius: 3px; background: var(--peach);
     transition: transform 0.16s ease, background-color 0.16s ease;
   }
   .switch-row input[type="checkbox"]:checked { background: var(--mint); }
   .switch-row input[type="checkbox"]:checked::after { transform: translateX(20px); background: var(--surface); }
 
-  /* Lock Screen */
+  /* OCR radio grid */
+  .ocr-mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ocr-mode-opt {
+    display: flex; align-items: flex-start; gap: 9px; padding: 11px;
+    border: var(--border); border-radius: var(--radius); background: var(--surface-alt);
+    cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform 0.12s ease, background-color 0.12s ease;
+  }
+  .ocr-mode-opt:hover { transform: translate(-1px, -1px); background: var(--cream); }
+  .ocr-mode-opt input[type="radio"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--ink); flex-shrink: 0; }
+  .ocr-mode-title { font-size: 13px; font-weight: 800; line-height: 1.25; }
+  .ocr-mode-desc { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); margin-top: 2px; }
+
+  /* LOCK SCREEN */
   .lock-screen {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
   }
   .lock-box {
-    width: 100%;
-    max-width: 420px;
-    background: var(--surface);
-    border: var(--border-lg);
-    border-radius: 8px;
-    box-shadow: 8px 8px 0 var(--ink);
-    overflow: hidden;
-    animation: pxPopIn 0.25s ease-out;
+    width: 100%; max-width: 430px; background: var(--surface);
+    border: var(--border-lg); border-radius: 10px; box-shadow: 9px 9px 0 var(--ink);
+    overflow: hidden; animation: tabPop 0.25s ease-out;
   }
   .lock-banner {
-    background: var(--yellow);
-    border-bottom: var(--border-lg);
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    position: relative; overflow: hidden;
+    background: var(--ink); color: #FFF; border-bottom: var(--border-lg);
+    padding: 20px; display: flex; align-items: center; gap: 14px;
+  }
+  .lock-banner::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 224, 102, 0.18), transparent);
+    animation: pxScan 3.4s ease-in-out infinite; pointer-events: none;
   }
   .lock-logo {
-    width: 48px;
-    height: 48px;
-    border: var(--border);
-    border-radius: 6px;
-    background: var(--peach);
-    box-shadow: 3px 3px 0 var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 50px; height: 50px; border: 2.5px solid var(--yellow); border-radius: 8px;
+    background: #282846; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .lock-title { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: 16px; line-height: 1.4; }
-  .lock-sub { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .lock-logo svg rect { transform-box: fill-box; transform-origin: center; animation: logoWave 2.4s ease-in-out infinite; }
+  .lock-logo svg rect:nth-child(2) { animation-delay: 0.2s; }
+  .lock-logo svg rect:nth-child(3) { animation-delay: 0.4s; }
+  .lock-logo svg rect:nth-child(4) { animation-delay: 0.6s; }
+  .lock-title { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: 16px; color: var(--yellow); line-height: 1.4; }
+  .lock-sub { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: #CBD5E1; }
   .lock-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
   .pin-dots { display: flex; justify-content: center; gap: 10px; margin: 6px 0 8px; }
-  .pin-dot { width: 17px; height: 17px; border: var(--border); border-radius: 3px; background: var(--surface-alt); transition: transform 0.12s ease, background-color 0.12s ease; }
-  .pin-dot.filled { background: var(--ink); transform: scale(1.1); }
+  .pin-dot { width: 17px; height: 17px; border: var(--border); border-radius: 4px; background: var(--surface-alt); transition: transform 0.12s ease, background-color 0.12s ease; }
+  .pin-dot.filled { background: var(--ink); transform: scale(1.12); }
   .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .key-btn {
-    height: 44px;
-    border: var(--border);
-    border-radius: 5px;
-    background: var(--surface-alt);
-    color: var(--ink);
-    font-family: var(--font-pixel);
-    font-size: 15px;
-    cursor: pointer;
-    box-shadow: 2px 2px 0 var(--ink);
-    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+    height: 44px; border: var(--border); border-radius: 6px; background: var(--surface-alt);
+    color: var(--ink); font-family: var(--font-pixel); font-size: 15px; cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink); transition: transform 0.1s ease, background-color 0.1s ease;
   }
   .key-btn:hover { background: var(--blue); }
   .key-btn:active { transform: translate(2px, 2px); box-shadow: none; }
   .key-btn.key-alt { background: var(--cream); font-size: 11px; }
-  .key-btn.key-go { background: var(--mint); font-size: 11px; }
+  .error-pill { padding: 8px 11px; border: 2px solid var(--ink); border-radius: 5px; background: var(--peach); font-size: 12px; font-weight: 700; }
+  .info-pill { padding: 9px 12px; border: var(--border); border-radius: 6px; background: var(--lilac); font-size: 12px; font-weight: 700; box-shadow: var(--shadow-sm); }
 
-  .error-pill {
-    padding: 8px 10px;
-    border: 2px solid var(--ink);
-    border-radius: 5px;
-    background: var(--peach);
-    font-size: 12px;
-    font-weight: 700;
+  /* APP SHELL: SIDEBAR + MAIN */
+  .app-shell { position: relative; z-index: 1; min-height: 100vh; display: flex; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--surface); border-right: var(--border-lg);
+    padding: 15px 13px; display: flex; flex-direction: column; gap: 12px;
+    z-index: 40; overflow-y: auto;
   }
-  .info-pill {
-    padding: 9px 12px;
-    border: var(--border);
-    border-radius: 6px;
-    background: var(--lilac);
-    font-size: 12px;
-    font-weight: 700;
-    box-shadow: var(--shadow-sm);
+  .brand-card {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 10px; padding: 11px;
+    border: var(--border); border-radius: var(--radius);
+    background: var(--ink); color: #FFF; box-shadow: var(--shadow-sm);
   }
-
-  /* App Shell */
-  .app-shell { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(255, 253, 245, 0.96);
-    backdrop-filter: blur(6px);
-    border-bottom: var(--border-lg);
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+  .brand-card::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 224, 102, 0.2), transparent);
+    animation: pxScan 4s ease-in-out infinite; pointer-events: none;
   }
-  .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-mark {
-    width: 38px;
-    height: 38px;
-    border: var(--border);
-    border-radius: 6px;
-    background: var(--yellow);
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 38px; height: 38px; border: 2px solid var(--yellow); border-radius: 6px;
+    background: #282846; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .top-title { margin: 0; font-family: var(--font-pixel); font-size: 14px; font-weight: 400; line-height: 1.35; }
-  .top-sub { margin: 1px 0 0; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
-  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-name { font-family: var(--font-pixel); font-size: 12.5px; color: var(--yellow); line-height: 1.4; }
+  .brand-sub { font-size: 10.5px; font-weight: 700; color: #CBD5E1; }
 
-  .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 18px 18px 42px; display: flex; flex-direction: column; gap: 16px; }
+  .side-nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 11px; border: 2px solid transparent; border-radius: var(--radius);
+    background: transparent; color: var(--ink);
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+    text-align: left; cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .nav-btn-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .nav-btn:hover { background: var(--surface-alt); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+  .nav-btn.active { border: var(--border); box-shadow: var(--shadow-sm); background: var(--yellow); }
+  .nav-btn.active[data-tab="maintenance"] { background: var(--peach); }
+  .nav-btn.active[data-tab="server"] { background: var(--blue); }
+  .nav-btn.active[data-tab="security"] { background: var(--lilac); }
+  .nav-btn.active[data-tab="apis"] { background: var(--aqua); }
+  .nav-btn.active[data-tab="database"] { background: var(--mint); }
+  .nav-pill {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+    padding: 1px 6px; border: 1.5px solid var(--ink); border-radius: 4px; background: #FFF;
+  }
+  .side-footer {
+    margin-top: auto; padding-top: 12px;
+    border-top: 2px dashed rgba(26, 26, 46, 0.25);
+    display: flex; flex-direction: column; gap: 7px;
+  }
 
-  /* KPI Status Grid */
-  .status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .main-wrap { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 253, 245, 0.95); backdrop-filter: blur(6px);
+    border-bottom: var(--border-lg); padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mobile-menu-btn { display: none; }
+  .page-title { margin: 0; font-family: var(--font-pixel); font-size: 14.5px; font-weight: 400; line-height: 1.4; }
+  .page-sub { margin: 1px 0 0; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .content { width: 100%; max-width: 1160px; margin: 0 auto; padding: 18px 20px 44px; }
+  .tab-panel { display: flex; flex-direction: column; gap: 16px; animation: tabPop 0.22s ease-out; }
+
+  /* Grids */
+  .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 16px; align-items: start; }
+
   .stat-card {
-    border: var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 14px; display: flex; flex-direction: column; gap: 6px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
-  .stat-label { font-size: 11px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-card:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-lg); }
+  .stat-label { font-size: 10.5px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.45px; }
   .stat-value { font-family: var(--font-pixel); font-size: 15px; line-height: 1.4; color: var(--ink); word-break: break-word; }
   .stat-meta { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
 
-  /* Master Switch Banner */
+  /* Hero Banner */
+  .hero-dev {
+    border: var(--border-lg); border-radius: 9px; box-shadow: var(--shadow-lg);
+    padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    background: var(--ink); color: #FFF;
+  }
+  .hero-dev h2 { margin: 4px 0 0; font-family: var(--font-pixel); font-size: 16px; font-weight: 400; color: var(--yellow); line-height: 1.4; }
+  .hero-dev p { margin: 5px 0 0; font-size: 12.5px; font-weight: 600; color: #CBD5E1; max-width: 600px; }
+
   .master-card {
-    border: var(--border-lg);
-    border-radius: 8px;
-    box-shadow: var(--shadow-lg);
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    transition: background-color 0.2s ease;
+    border: var(--border-lg); border-radius: 8px; box-shadow: var(--shadow-lg);
+    padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; transition: background-color 0.2s ease;
   }
-  .master-dot {
-    width: 13px;
-    height: 13px;
-    border: 2px solid var(--ink);
-    border-radius: 3px;
-    display: inline-block;
-    animation: mtnPulseDot 1.5s ease-in-out infinite;
-  }
-  .master-title { margin: 4px 0 0; font-family: var(--font-pixel); font-size: 16px; font-weight: 400; line-height: 1.4; }
-  .master-desc { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); max-width: 600px; }
+  .live-dot { width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 3px; display: inline-block; animation: pulseDot 1.5s ease-in-out infinite; }
+  .master-title { margin: 4px 0 0; font-family: var(--font-pixel); font-size: 15.5px; font-weight: 400; line-height: 1.4; }
+  .master-desc { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); max-width: 600px; }
 
-  /* Main 2-column workspace */
-  .main-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 16px; align-items: start; }
-
-  /* Preset & Quick ETA Chips */
+  /* Chips */
   .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip-btn {
-    border: 2px solid var(--ink);
-    border-radius: 4px;
-    background: var(--surface-alt);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 5px 9px;
-    cursor: pointer;
-    box-shadow: 2px 2px 0 var(--ink);
+    border: 2px solid var(--ink); border-radius: 5px; background: var(--surface-alt);
+    color: var(--ink); font-family: var(--font-sans); font-size: 11.5px; font-weight: 800;
+    padding: 5px 9px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
     transition: transform 0.12s ease, background-color 0.12s ease;
   }
   .chip-btn:hover { background: var(--yellow); transform: translate(-1px, -1px); }
-  .chip-btn:active { transform: translate(1px, 1px); box-shadow: none; }
 
-  /* Live Preview Frame */
+  /* Subtabs inside panel */
+  .subtabs { display: inline-flex; gap: 6px; flex-wrap: wrap; background: var(--surface-alt); padding: 5px; border: var(--border); border-radius: var(--radius); }
+  .subtab-btn {
+    border: 2px solid transparent; border-radius: 5px; background: transparent;
+    color: var(--ink); font-family: var(--font-pixel); font-size: 10px;
+    padding: 7px 11px; cursor: pointer; transition: background-color 0.14s ease;
+  }
+  .subtab-btn.active { background: var(--yellow); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+
+  /* Preview Frame */
   .preview-frame-outer {
-    border: var(--border-lg);
-    border-radius: 8px;
-    padding: 14px;
+    border: var(--border-lg); border-radius: 8px; padding: 14px;
     background-color: var(--canvas);
     background-image:
       linear-gradient(to right, rgba(26, 26, 46, 0.06) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(26, 26, 46, 0.06) 1px, transparent 1px);
     background-size: 16px 16px;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
+    display: flex; justify-content: center; overflow: hidden;
   }
-  .preview-frame {
-    width: 100%;
-    max-width: 440px;
-    background: var(--surface);
-    border: var(--border-lg);
-    border-radius: 8px;
-    box-shadow: 6px 6px 0 var(--ink);
-    overflow: hidden;
-    transition: max-width 0.22s ease;
-  }
-  .preview-frame.is-mobile { max-width: 310px; }
-  .mtn-head {
-    background: var(--yellow);
-    border-bottom: var(--border-lg);
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .mtn-gear-wrap {
-    width: 44px;
-    height: 44px;
-    border: var(--border);
-    border-radius: 7px;
-    background: var(--peach);
-    box-shadow: 3px 3px 0 var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
+  .preview-frame { width: 100%; max-width: 430px; background: var(--surface); border: var(--border-lg); border-radius: 8px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; transition: max-width 0.22s ease; }
+  .preview-frame.is-mobile { max-width: 300px; }
+  .mtn-head { background: var(--yellow); border-bottom: var(--border-lg); padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .mtn-gear-wrap { width: 44px; height: 44px; border: var(--border); border-radius: 7px; background: var(--peach); box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .mtn-gear-svg { width: 25px; height: 25px; shape-rendering: crispEdges; animation: mtnGearSpin 6s linear infinite; }
   .mtn-title { margin: 5px 0 0; font-family: var(--font-pixel); font-size: 13.5px; line-height: 1.4; font-weight: 400; word-break: break-word; }
-  .mtn-body { padding: 15px; display: flex; flex-direction: column; gap: 11px; }
+  .mtn-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
   .mtn-msg { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
   .mtn-countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .mtn-cd-cell { border: 2px solid var(--ink); border-radius: 5px; background: var(--blue); box-shadow: 2px 2px 0 var(--ink); padding: 7px 4px; text-align: center; }
   .mtn-cd-cell:nth-child(2) { background: var(--mint); }
   .mtn-cd-cell:nth-child(3) { background: var(--lilac); }
   .mtn-cd-cell:nth-child(4) { background: var(--cream); }
-  .mtn-cd-num { display: block; font-family: var(--font-pixel); font-size: 13.5px; line-height: 1.25; }
+  .mtn-cd-num { display: block; font-family: var(--font-pixel); font-size: 13px; line-height: 1.25; }
   .mtn-cd-lbl { display: block; font-size: 9px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; margin-top: 2px; }
-  .mtn-live-row { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
-  .mtn-live-dot { width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--peach-strong); animation: mtnPulseDot 1.6s ease-in-out infinite; flex-shrink: 0; }
 
-  /* Logs list */
-  .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
-  .log-item {
-    border: 2px solid var(--ink);
-    border-radius: 5px;
-    background: var(--surface-alt);
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  /* Lists */
+  .item-list { display: flex; flex-direction: column; gap: 9px; }
+  .item-row {
+    border: var(--border); border-radius: var(--radius); background: var(--surface-alt);
+    padding: 12px; display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px; flex-wrap: wrap;
+    box-shadow: 2px 2px 0 var(--ink);
   }
-  .log-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .log-msg { font-size: 12px; font-weight: 600; color: var(--ink-soft); word-break: break-word; }
+  .item-row.is-online { background: #ECFDF5; border-color: var(--ink); }
+  .item-row.is-inactive { opacity: 0.72; }
+  .item-title { font-weight: 800; font-size: 14px; color: var(--ink); }
+  .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .scroll-box { max-height: 390px; overflow-y: auto; padding-right: 3px; }
 
-  /* Details box */
-  details.help-box {
-    border: 2px dashed var(--ink);
-    border-radius: var(--radius);
-    background: var(--surface-alt);
-    padding: 9px 12px;
+  /* Checkbox menu grid for Custom PIN */
+  .menu-pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .menu-pick-item {
+    display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+    border: 2px solid var(--ink); border-radius: 5px; background: var(--surface-alt);
+    cursor: pointer; font-size: 12.5px; font-weight: 700;
   }
+  .menu-pick-item input { width: 16px; height: 16px; accent-color: var(--ink); flex-shrink: 0; }
+
+  details.help-box { border: 2px dashed var(--ink); border-radius: var(--radius); background: var(--surface-alt); padding: 9px 12px; }
   details.help-box summary { cursor: pointer; font-size: 12px; font-weight: 800; }
 
-  /* Modal & Toast */
+  /* Empty state */
+  .empty-box {
+    border: 2px dashed rgba(26, 26, 46, 0.35); border-radius: var(--radius);
+    background: var(--surface-alt); padding: 18px; text-align: center;
+  }
+  .empty-title { font-family: var(--font-pixel); font-size: 11.5px; margin-bottom: 4px; }
+
+  /* Modal & Drawer & Toast */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    background: rgba(26, 26, 46, 0.52);
-    backdrop-filter: blur(2px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(26, 26, 46, 0.56); backdrop-filter: blur(2px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-box {
-    width: 100%;
-    max-width: 440px;
-    background: var(--surface);
-    border: var(--border-lg);
-    border-radius: 8px;
-    box-shadow: 8px 8px 0 var(--ink);
-    overflow: hidden;
-    animation: pxPopIn 0.18s ease-out;
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+    background: var(--surface); border: var(--border-lg); border-radius: 9px;
+    box-shadow: 8px 8px 0 var(--ink); animation: tabPop 0.18s ease-out;
   }
-  .modal-head { background: var(--yellow); border-bottom: var(--border-lg); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .modal-title { margin: 0; font-family: var(--font-pixel); font-size: 13px; font-weight: 400; }
+  .modal-head {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--yellow); border-bottom: var(--border-lg);
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-title { margin: 0; font-family: var(--font-pixel); font-size: 12.5px; font-weight: 400; }
   .modal-body { padding: 16px; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; }
-  .modal-foot { padding: 12px 16px; border-top: 2px dashed rgba(26, 26, 46, 0.2); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .modal-foot { padding: 12px 16px; border-top: 2px dashed rgba(26, 26, 46, 0.22); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; background: var(--canvas); }
 
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(26, 26, 46, 0.45); z-index: 35; }
   .toast-wrap {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: min(360px, calc(100vw - 32px));
-    pointer-events: none;
+    position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 8px;
+    max-width: min(370px, calc(100vw - 32px)); pointer-events: none;
   }
   .toast {
-    border: var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 10px 13px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--ink);
-    background: var(--surface);
-    pointer-events: auto;
-    animation: pxPopIn 0.18s ease-out;
+    border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 10px 13px; font-size: 12.5px; font-weight: 800; color: var(--ink);
+    background: var(--surface); pointer-events: auto; animation: tabPop 0.18s ease-out;
   }
   .toast-ok { background: var(--mint); }
   .toast-error { background: var(--peach); }
   .toast-info { background: var(--blue); }
 
   /* Responsive */
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
+    .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .main-grid { grid-template-columns: 1fr; }
-    .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .status-grid .stat-card:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .sidebar { transform: translateX(-105%); transition: transform 0.22s ease; }
+    .sidebar.is-open { transform: translateX(0); }
+    .sidebar-backdrop.is-open { display: block; }
+    .main-wrap { margin-left: 0; }
+    .mobile-menu-btn { display: inline-flex; }
+    .ocr-mode-grid { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .form-grid { grid-template-columns: 1fr; }
-    .topbar { padding: 10px 14px; }
-    .container { padding: 14px 12px 34px; }
-    .master-card { padding: 14px; }
-    .master-card .btn-lg { width: 100%; }
+    .menu-pick-grid { grid-template-columns: 1fr; }
+    .kpi-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .topbar { padding: 10px 13px; }
+    .content { padding: 14px 12px 42px; }
+    .hero-dev .btn, .master-card .btn-lg { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .px-floater, .mtn-gear-svg, .mtn-live-dot, .master-dot { animation: none !important; }
+    .px-floater, .mtn-gear-svg, .live-dot, .lock-logo svg rect, .brand-card::after, .lock-banner::after { animation: none !important; }
   }
   </style>
 </head>
 <body>
-  <!-- Subtle Pixel Floaters -->
   <div class="px-bg-float" aria-hidden="true">
     <span class="px-floater" style="width:14px;height:14px;background:#FFE066;top:12%;left:4%;animation-delay:0s;"></span>
-    <span class="px-floater" style="width:11px;height:11px;background:#9AD3FF;top:28%;right:6%;animation-delay:1.2s;"></span>
-    <span class="px-floater" style="width:12px;height:12px;background:#8CE99A;bottom:18%;left:8%;animation-delay:2.1s;"></span>
-    <span class="px-floater" style="width:15px;height:15px;background:#D0BFFF;bottom:14%;right:10%;animation-delay:0.8s;"></span>
+    <span class="px-floater" style="width:12px;height:12px;background:#9AD3FF;top:24%;right:5%;animation-delay:1.1s;"></span>
+    <span class="px-floater" style="width:13px;height:13px;background:#8CE99A;bottom:16%;left:7%;animation-delay:2.2s;"></span>
+    <span class="px-floater" style="width:15px;height:15px;background:#D0BFFF;bottom:12%;right:9%;animation-delay:0.7s;"></span>
+    <span class="px-floater" style="width:10px;height:10px;background:#FFB3D9;top:62%;right:3%;animation-delay:1.6s;"></span>
   </div>
 
-  <!-- LOCK SCREEN (ADMIN PIN) -->
+  <!-- =====================================================================
+       LOCK SCREEN (ADMIN PIN)
+       ===================================================================== -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-box">
       <div class="lock-banner">
         <div class="lock-logo" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 16 16" fill="none" style="shape-rendering:crispEdges;">
-            <rect x="2" y="2" width="5" height="5" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.2"/>
-            <rect x="9" y="2" width="5" height="5" fill="#9AD3FF" stroke="#1A1A2E" stroke-width="1.2"/>
-            <rect x="2" y="9" width="5" height="5" fill="#8CE99A" stroke="#1A1A2E" stroke-width="1.2"/>
-            <rect x="9" y="9" width="5" height="5" fill="#FFFFFF" stroke="#1A1A2E" stroke-width="1.2"/>
+          <svg width="28" height="28" viewBox="0 0 16 16" fill="none" style="shape-rendering:crispEdges;">
+            <rect x="2" y="2" width="5" height="5" fill="#FFE066"/>
+            <rect x="9" y="2" width="5" height="5" fill="#8CE99A"/>
+            <rect x="2" y="9" width="5" height="5" fill="#9AD3FF"/>
+            <rect x="9" y="9" width="5" height="5" fill="#FFB3B3"/>
           </svg>
         </div>
         <div style="min-width:0;">
           <h1 class="lock-title">KOTAKHUB DEV</h1>
-          <p class="lock-sub">Panel Maintenance &bull; dev.savingiki.my.id</p>
+          <p class="lock-sub">Control Center &bull; dev.savingiki.my.id</p>
         </div>
       </div>
 
@@ -624,7 +536,7 @@
 
         <details id="lockServerBox" class="help-box">
           <summary>Atur Link Server Apps Script (<code>/exec</code>)</summary>
-          <div class="field" style="margin-top:8px;">
+          <div class="field mt-8">
             <label for="lockApiUrlInput">URL Web App Utama (<code>/exec</code>)</label>
             <input id="lockApiUrlInput" class="input mono" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
             <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
@@ -638,7 +550,7 @@
           <div style="text-align:center;font-size:12.5px;font-weight:800;color:var(--ink-soft);">Masukkan PIN Admin Utama</div>
           <div id="pinDots" class="pin-dots"></div>
           <input id="loginPinInput" class="input mono" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4-6 digit PIN Admin" style="text-align:center;letter-spacing:4px;font-size:16px;">
-          <div class="keypad" style="margin-top:10px;">
+          <div class="keypad mt-8">
             <button type="button" class="key-btn" data-key="1">1</button>
             <button type="button" class="key-btn" data-key="2">2</button>
             <button type="button" class="key-btn" data-key="3">3</button>
@@ -652,248 +564,538 @@
             <button type="button" class="key-btn" data-key="0">0</button>
             <button type="button" class="key-btn key-alt" data-key="del">DEL</button>
           </div>
-          <button type="submit" id="btnLoginSubmit" class="btn btn-mint btn-block btn-lg" style="margin-top:12px;">Buka Panel Maintenance</button>
-          <div id="loginError" class="error-pill hidden" style="margin-top:10px;"></div>
+          <button type="submit" id="btnLoginSubmit" class="btn btn-mint btn-block btn-lg mt-12">Buka Control Center</button>
+          <div id="loginError" class="error-pill hidden mt-8"></div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- MAIN DEV CONTROL PANEL -->
+  <!-- =====================================================================
+       MAIN ADMIN CONTROL CENTER
+       ===================================================================== -->
   <div id="appShell" class="app-shell hidden">
-    <header class="topbar">
-      <div class="brand-row">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-card">
         <div class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 16 16" fill="none" style="shape-rendering:crispEdges;">
-            <rect x="6" y="1" width="4" height="2" fill="#1A1A2E"/>
-            <rect x="6" y="13" width="4" height="2" fill="#1A1A2E"/>
-            <rect x="1" y="6" width="2" height="4" fill="#1A1A2E"/>
-            <rect x="13" y="6" width="2" height="4" fill="#1A1A2E"/>
-            <rect x="3" y="3" width="2" height="2" fill="#1A1A2E"/>
-            <rect x="11" y="3" width="2" height="2" fill="#1A1A2E"/>
-            <rect x="3" y="11" width="2" height="2" fill="#1A1A2E"/>
-            <rect x="11" y="11" width="2" height="2" fill="#1A1A2E"/>
-            <rect x="4" y="4" width="8" height="8" fill="#1A1A2E"/>
-            <rect x="6" y="6" width="4" height="4" fill="#9AD3FF"/>
+            <rect x="2" y="2" width="5" height="5" fill="#FFE066"/>
+            <rect x="9" y="2" width="5" height="5" fill="#8CE99A"/>
+            <rect x="2" y="9" width="5" height="5" fill="#9AD3FF"/>
+            <rect x="9" y="9" width="5" height="5" fill="#FFB3B3"/>
           </svg>
         </div>
         <div style="min-width:0;">
-          <h1 class="top-title">KOTAKHUB DEV PANEL</h1>
-          <p class="top-sub">Kontrol Maintenance Real-Time untuk <strong>savingiki.my.id</strong></p>
+          <div class="brand-name">KOTAKHUB DEV</div>
+          <div id="sideOwnerSub" class="brand-sub">Admin Control Center</div>
         </div>
       </div>
-      <div class="top-actions">
-        <a href="https://savingiki.my.id" target="_blank" rel="noopener" class="btn btn-blue btn-sm">Buka savingiki.my.id</a>
-        <button type="button" id="btnRefreshAll" class="btn btn-cream btn-sm">Refresh Status</button>
-        <button type="button" id="btnLogout" class="btn btn-danger btn-sm">Kunci Panel</button>
+
+      <nav class="side-nav" aria-label="Menu Control Center">
+        <button type="button" class="nav-btn active" data-tab="overview">
+          <span class="nav-btn-left">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.3"/><rect x="9" y="1" width="6" height="6" fill="#9AD3FF" stroke="#1A1A2E" stroke-width="1.3"/><rect x="1" y="9" width="6" height="6" fill="#8CE99A" stroke="#1A1A2E" stroke-width="1.3"/><rect x="9" y="9" width="6" height="6" fill="#D0BFFF" stroke="#1A1A2E" stroke-width="1.3"/></svg>
+            <span>Overview</span>
+          </span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="maintenance">
+          <span class="nav-btn-left">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="none"><rect x="5" y="1" width="6" height="2" fill="#1A1A2E"/><rect x="5" y="13" width="6" height="2" fill="#1A1A2E"/><rect x="1" y="5" width="2" height="6" fill="#1A1A2E"/><rect x="13" y="5" width="2" height="6" fill="#1A1A2E"/><rect x="3" y="3" width="10" height="10" fill="#FFB3B3" stroke="#1A1A2E" stroke-width="1.2"/><rect x="6" y="6" width="4" height="4" fill="#FFE066" stroke="#1A1A2E" stroke-width="1"/></svg>
+            <span>Maintenance</span>
+          </span>
+          <span id="navMtnPill" class="nav-pill">LIVE</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="server">
+          <span class="nav-btn-left">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="5" fill="#9AD3FF" stroke="#1A1A2E" stroke-width="1.3"/><rect x="2" y="9" width="12" height="5" fill="#8CE99A" stroke="#1A1A2E" stroke-width="1.3"/><rect x="4" y="4" width="2" height="1.5" fill="#1A1A2E"/><rect x="4" y="11" width="2" height="1.5" fill="#1A1A2E"/></svg>
+            <span>Server &amp; Integrasi</span>
+          </span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="security">
+          <span class="nav-btn-left">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="none"><rect x="4" y="2" width="8" height="5" rx="1" fill="#FFF" stroke="#1A1A2E" stroke-width="1.3"/><rect x="2" y="6" width="12" height="8" fill="#D0BFFF" stroke="#1A1A2E" stroke-width="1.3"/><rect x="7" y="9" width="2" height="3" fill="#1A1A2E"/></svg>
+            <span>Profil &amp; Keamanan</span>
+          </span>
+          <span id="navOnlinePill" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="apis">
+          <span class="nav-btn-left">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" fill="#8CE8F0" stroke="#1A1A2E" stroke-width="1.3"/><rect x="5" y="6" width="2" height="4" fill="#1A1A2E"/><rect x="9" y="6" width="2" height="4" fill="#1A1A2E"/><rect x="4" y="1" width="2" height="2" fill="#1A1A2E"/><rect x="10" y="1" width="2" height="2" fill="#1A1A2E"/></svg>
+            <span>OCR &amp; API</span>
+          </span>
+          <span id="navApiPill" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="database">
+          <span class="nav-btn-left">
+            <svg class="px-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" fill="#8CE99A" stroke="#1A1A2E" stroke-width="1.3"/><line x1="2" y1="6" x2="14" y2="6" stroke="#1A1A2E" stroke-width="1.2"/><line x1="2" y1="10" x2="14" y2="10" stroke="#1A1A2E" stroke-width="1.2"/><line x1="7" y1="6" x2="7" y2="14" stroke="#1A1A2E" stroke-width="1.2"/></svg>
+            <span>Database &amp; Drive</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <a href="https://savingiki.my.id" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm btn-block">Buka savingiki.my.id ↗</a>
+        <button type="button" id="btnSideLogout" class="btn btn-danger btn-sm btn-block">Kunci Panel</button>
+        <div class="form-hint" style="text-align:center;">Sinkron otomatis setiap 5 dtk</div>
       </div>
-    </header>
+    </aside>
 
-    <main class="container">
-      <!-- 3-Column Real-Time Status Cards -->
-      <section class="status-grid">
-        <div id="statWebCard" class="stat-card tone-mint">
-          <div class="stat-label">Status savingiki.my.id</div>
-          <div id="statWebVal" class="stat-value">ONLINE</div>
-          <div id="statWebMeta" class="stat-meta">Belum ada perubahan</div>
-        </div>
-        <div id="statServerCard" class="stat-card tone-blue">
-          <div class="stat-label">Backend Apps Script</div>
-          <div id="statServerVal" class="stat-value">TERHUBUNG</div>
-          <div id="statServerMeta" class="stat-meta mono">- ms</div>
-        </div>
-        <div id="statGhCard" class="stat-card tone-lilac">
-          <div class="stat-label">Cadangan GitHub Config</div>
-          <div id="statGhVal" class="stat-value">CEK...</div>
-          <div id="statGhMeta" class="stat-meta mono">rizkystudying-rgb/savingiki</div>
-        </div>
-      </section>
-
-      <!-- Big Master Switch Card -->
-      <section id="masterSwitchCard" class="master-card tone-mint">
-        <div style="min-width:0;flex:1 1 280px;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span id="masterDot" class="master-dot" style="background:#5FD673;"></span>
-            <span id="masterBadge" class="badge badge-pixel badge-yellow">LIVE &amp; AKTIF</span>
-            <span id="masterSyncInfo" class="badge badge-blue">Auto-poll 5 dtk</span>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btnMobileMenu" class="btn btn-primary btn-sm mobile-menu-btn" aria-label="Menu">☰</button>
+          <div style="min-width:0;">
+            <h1 id="pageTitle" class="page-title">OVERVIEW</h1>
+            <p id="pageSub" class="page-sub">Pusat kendali penuh KotakHub &amp; savingiki.my.id</p>
           </div>
-          <h2 id="masterTitle" class="master-title">Website Utama Berjalan Normal</h2>
-          <p id="masterDesc" class="master-desc">Tekan tombol di kanan untuk langsung memotong semua pengguna aktif di savingiki.my.id ke layar Maintenance secara real-time.</p>
         </div>
-        <button type="button" id="btnQuickToggleMtn" class="btn btn-danger btn-lg">AKTIFKAN MAINTENANCE</button>
-      </section>
+        <div class="topbar-actions">
+          <span id="topClockBadge" class="badge mono badge-cream">--:-- WIB</span>
+          <span id="topStatusBadge" class="badge badge-mint">ONLINE</span>
+          <button type="button" id="btnRefreshAll" class="btn btn-cream btn-sm">Refresh</button>
+        </div>
+      </header>
 
-      <!-- Main Workspace: Form + Live Preview -->
-      <section class="main-grid">
-        <!-- LEFT: Maintenance Configuration Form -->
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">PENGATURAN LAYAR MAINTENANCE</h3>
-            <span class="badge badge-yellow">Real-Time Hybrid</span>
-          </div>
-
-          <div style="margin-bottom:12px;">
-            <div style="font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-bottom:6px;">Preset Pesan Cepat (1-Klik)</div>
-            <div class="chip-row" id="presetChips">
-              <button type="button" class="chip-btn" data-preset="update">Update Fitur Baru</button>
-              <button type="button" class="chip-btn" data-preset="bugfix">Perbaikan Bug</button>
-              <button type="button" class="chip-btn" data-preset="server">Perawatan Server</button>
-              <button type="button" class="chip-btn" data-preset="backup">Backup Database</button>
-            </div>
-          </div>
-
-          <form id="mtnConfigForm" class="form-grid">
-            <div class="field form-full">
-              <label for="inpMtnTitle">Judul Layar Maintenance *</label>
-              <input id="inpMtnTitle" class="input" type="text" maxlength="120" required value="Sedang Maintenance" placeholder="Contoh: Sedang Update Fitur Baru">
-            </div>
-
-            <div class="field form-full">
-              <label for="inpMtnMessage">Pesan untuk Pengguna *</label>
-              <textarea id="inpMtnMessage" class="textarea" maxlength="600" required placeholder="Jelaskan singkat kenapa web sedang maintenance...">Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!</textarea>
-            </div>
-
-            <div class="field form-full">
-              <label for="inpMtnEta">Estimasi Selesai (WIB — Opsional)</label>
-              <input id="inpMtnEta" class="input mono" type="datetime-local">
-              <div class="chip-row" style="margin-top:4px;" id="etaQuickChips">
-                <button type="button" class="chip-btn" data-add-min="15">+15 mnt</button>
-                <button type="button" class="chip-btn" data-add-min="30">+30 mnt</button>
-                <button type="button" class="chip-btn" data-add-min="60">+1 jam</button>
-                <button type="button" class="chip-btn" data-add-min="120">+2 jam</button>
-                <button type="button" class="chip-btn" data-add-min="clear">Kosongkan</button>
+      <main class="content">
+        <!-- ================= TAB 1: OVERVIEW ================= -->
+        <section id="tab-overview" class="tab-panel">
+          <div class="hero-dev">
+            <div style="min-width:0;flex:1 1 280px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="badge badge-pixel badge-yellow">COMMAND CENTER</span>
+                <span id="heroAppBadge" class="badge badge-blue">KotakHub</span>
               </div>
-              <p class="form-hint">Jika diisi, layar maintenance di <code>savingiki.my.id</code> menampilkan countdown live otomatis.</p>
+              <h2 id="heroGreeting">Halo, Admin!</h2>
+              <p>Semua pengaturan sensitif, API Key, PIN Custom, Monitoring Online, Maintenance Real-Time, dan Database/Drive dipusatkan aman di sini. Web utama <strong>savingiki.my.id</strong> kini bersih &amp; fokus pemakaian harian.</p>
             </div>
-
-            <div class="field form-full">
-              <label class="switch-row" for="chkAllowBypass">
-                <div>
-                  <div style="font-size:12.5px;font-weight:800;">Izinkan Admin Bypass</div>
-                  <div class="form-hint">Jika aktif, Admin tetap bisa membuka &amp; mengetes savingiki.my.id menggunakan PIN Admin saat maintenance menyala.</div>
-                </div>
-                <input id="chkAllowBypass" type="checkbox" checked>
-              </label>
-            </div>
-
-            <div class="field form-full">
-              <label class="switch-row" for="chkSyncGithub">
-                <div>
-                  <div style="font-size:12.5px;font-weight:800;">Sinkronkan Cadangan ke GitHub (kotakhub-config.json)</div>
-                  <div class="form-hint">Membantu menahan pengunjung baru bahkan saat Apps Script sedang lambat atau proses re-deploy.</div>
-                </div>
-                <input id="chkSyncGithub" type="checkbox" checked>
-              </label>
-            </div>
-
-            <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
-              <button type="submit" id="btnSaveMtnConfig" class="btn btn-primary" style="flex:1 1 200px;">Simpan &amp; Terapkan Konfigurasi</button>
-              <button type="button" id="btnSaveAndEnable" class="btn btn-danger">Simpan &amp; Aktifkan Sekarang</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- RIGHT: Live Preview -->
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">LIVE PREVIEW</h3>
-            <div style="display:flex;gap:6px;">
-              <button type="button" id="btnPvDesktop" class="btn btn-sm btn-primary">Desktop</button>
-              <button type="button" id="btnPvMobile" class="btn btn-sm">HP</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-goto="maintenance">Atur Maintenance</button>
+              <a href="https://savingiki.my.id" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-sm">Buka Web Utama ↗</a>
             </div>
           </div>
 
-          <div class="preview-frame-outer">
-            <div id="pvFrame" class="preview-frame">
-              <div class="mtn-head">
-                <div class="mtn-gear-wrap" aria-hidden="true">
-                  <svg class="mtn-gear-svg" viewBox="0 0 16 16" fill="none">
-                    <rect x="6" y="1" width="4" height="2" fill="#1A1A2E"/>
-                    <rect x="6" y="13" width="4" height="2" fill="#1A1A2E"/>
-                    <rect x="1" y="6" width="2" height="4" fill="#1A1A2E"/>
-                    <rect x="13" y="6" width="2" height="4" fill="#1A1A2E"/>
-                    <rect x="3" y="3" width="2" height="2" fill="#1A1A2E"/>
-                    <rect x="11" y="3" width="2" height="2" fill="#1A1A2E"/>
-                    <rect x="3" y="11" width="2" height="2" fill="#1A1A2E"/>
-                    <rect x="11" y="11" width="2" height="2" fill="#1A1A2E"/>
-                    <rect x="4" y="4" width="8" height="8" fill="#1A1A2E"/>
-                    <rect x="6" y="6" width="4" height="4" fill="#FFE066"/>
-                  </svg>
-                </div>
-                <div style="min-width:0;flex:1;">
-                  <span class="badge badge-peach badge-pixel">MAINTENANCE MODE</span>
-                  <div id="pvTitle" class="mtn-title">Sedang Maintenance</div>
+          <div class="kpi-grid-4">
+            <div id="kpiWebCard" class="stat-card tone-mint">
+              <div class="stat-label">Status savingiki.my.id</div>
+              <div id="kpiWebVal" class="stat-value">ONLINE</div>
+              <div id="kpiWebMeta" class="stat-meta">Belum ada perubahan</div>
+            </div>
+            <div id="kpiSrvCard" class="stat-card tone-blue">
+              <div class="stat-label">Server Apps Script</div>
+              <div id="kpiSrvVal" class="stat-value">TERHUBUNG</div>
+              <div id="kpiSrvMeta" class="stat-meta mono">- ms</div>
+            </div>
+            <div id="kpiGhCard" class="stat-card tone-lilac">
+              <div class="stat-label">GitHub Auto-Sync</div>
+              <div id="kpiGhVal" class="stat-value">CEK...</div>
+              <div id="kpiGhMeta" class="stat-meta mono">rizkystudying-rgb/savingiki</div>
+            </div>
+            <div class="stat-card tone-yellow">
+              <div class="stat-label">Perangkat Online</div>
+              <div id="kpiOnlineVal" class="stat-value">0</div>
+              <div id="kpiOnlineMeta" class="stat-meta">Sesi aktif (95 dtk terakhir)</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid-3">
+            <div class="stat-card tone-aqua">
+              <div class="stat-label">Mode OCR Struk</div>
+              <div id="kpiOcrVal" class="stat-value">DRIVE</div>
+              <div id="kpiOcrMeta" class="stat-meta">Drive API: Cek...</div>
+            </div>
+            <div class="stat-card tone-pink">
+              <div class="stat-label">PIN Custom Terdaftar</div>
+              <div id="kpiPinCountVal" class="stat-value">0</div>
+              <div class="stat-meta">Akses terbatas &amp; real-time</div>
+            </div>
+            <div class="stat-card tone-cream">
+              <div class="stat-label">API Downloader Aktif</div>
+              <div id="kpiApiCountVal" class="stat-value">0</div>
+              <div id="kpiApiCountMeta" class="stat-meta">Total 0 provider</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">AKSI CEPAT CONTROL CENTER</h2>
+              <span class="badge badge-yellow">1-Klik</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-danger btn-sm" data-goto="maintenance">Sakelar Maintenance</button>
+              <button type="button" class="btn btn-lilac btn-sm" data-goto="security">Kelola PIN &amp; Online</button>
+              <button type="button" class="btn btn-blue btn-sm" data-goto="apis">API Downloader &amp; OCR</button>
+              <button type="button" class="btn btn-mint btn-sm" data-goto="database">Database &amp; Drive</button>
+              <button type="button" class="btn btn-cream btn-sm" data-goto="server">Link Server &amp; GitHub</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">PERANGKAT SEDANG ONLINE SEKARANG</h2>
+              <button type="button" class="btn btn-sm btn-lilac" data-goto="security">Lihat Semua Riwayat</button>
+            </div>
+            <div id="ovOnlineList" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: MAINTENANCE ================= -->
+        <section id="tab-maintenance" class="tab-panel hidden">
+          <div id="masterSwitchCard" class="master-card tone-mint">
+            <div style="min-width:0;flex:1 1 280px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="masterDot" class="live-dot" style="background:#5FD673;"></span>
+                <span id="masterBadge" class="badge badge-pixel badge-yellow">LIVE &amp; ONLINE</span>
+                <span class="badge badge-blue">Auto-poll 5 dtk</span>
+              </div>
+              <h2 id="masterTitle" class="master-title">Website Utama Berjalan Normal</h2>
+              <p id="masterDesc" class="master-desc">Tekan tombol di kanan untuk langsung memotong semua pengguna aktif di savingiki.my.id ke layar Maintenance secara real-time. Sesi Panel DEV tetap bebas mengatur semua setting.</p>
+            </div>
+            <button type="button" id="btnQuickToggleMtn" class="btn btn-danger btn-lg">AKTIFKAN MAINTENANCE</button>
+          </div>
+
+          <div class="main-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">PENGATURAN LAYAR MAINTENANCE</h3>
+                <span class="badge badge-yellow">Real-Time Hybrid</span>
+              </div>
+              <div class="mb-12">
+                <div style="font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-bottom:6px;">Preset Pesan Cepat (1-Klik)</div>
+                <div class="chip-row" id="presetChips">
+                  <button type="button" class="chip-btn" data-preset="update">Update Fitur Baru</button>
+                  <button type="button" class="chip-btn" data-preset="bugfix">Perbaikan Bug</button>
+                  <button type="button" class="chip-btn" data-preset="server">Perawatan Server</button>
+                  <button type="button" class="chip-btn" data-preset="backup">Backup Database</button>
                 </div>
               </div>
-              <div class="mtn-body">
-                <p id="pvMsg" class="mtn-msg">Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!</p>
-                <div id="pvCountdown" class="mtn-countdown hidden">
-                  <div class="mtn-cd-cell"><span id="pvCdD" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Hari</span></div>
-                  <div class="mtn-cd-cell"><span id="pvCdH" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Jam</span></div>
-                  <div class="mtn-cd-cell"><span id="pvCdM" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Menit</span></div>
-                  <div class="mtn-cd-cell"><span id="pvCdS" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Detik</span></div>
+              <form id="mtnConfigForm" class="form-grid">
+                <div class="field form-full">
+                  <label for="inpMtnTitle">Judul Layar Maintenance *</label>
+                  <input id="inpMtnTitle" class="input" type="text" maxlength="120" required value="Sedang Maintenance">
                 </div>
-                <div id="pvEtaText" style="font-size:11px;font-weight:700;color:var(--ink-soft);" class="hidden"></div>
-                <div class="mtn-live-row">
-                  <span class="mtn-live-dot" aria-hidden="true"></span>
-                  <span>Memeriksa status otomatis setiap 5 detik...</span>
+                <div class="field form-full">
+                  <label for="inpMtnMessage">Pesan untuk Pengguna *</label>
+                  <textarea id="inpMtnMessage" class="textarea" maxlength="600" required>Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!</textarea>
                 </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <span class="btn btn-mint btn-sm" style="flex:1;pointer-events:none;">Cek Status Sekarang</span>
-                  <span id="pvBypassBtn" class="btn btn-lilac btn-sm" style="pointer-events:none;">Masuk Admin</span>
+                <div class="field form-full">
+                  <label for="inpMtnEta">Estimasi Selesai (WIB — Opsional)</label>
+                  <input id="inpMtnEta" class="input mono" type="datetime-local">
+                  <div class="chip-row mt-6" id="etaQuickChips">
+                    <button type="button" class="chip-btn" data-add-min="15">+15 mnt</button>
+                    <button type="button" class="chip-btn" data-add-min="30">+30 mnt</button>
+                    <button type="button" class="chip-btn" data-add-min="60">+1 jam</button>
+                    <button type="button" class="chip-btn" data-add-min="120">+2 jam</button>
+                    <button type="button" class="chip-btn" data-add-min="clear">Kosongkan</button>
+                  </div>
+                </div>
+                <div class="field form-full">
+                  <label class="switch-row" for="chkAllowBypass">
+                    <div>
+                      <div style="font-size:12.5px;font-weight:800;">Izinkan Admin Bypass di Web Utama</div>
+                      <div class="form-hint">Jika aktif, Admin tetap bisa mengetes savingiki.my.id pakai PIN Admin saat maintenance menyala.</div>
+                    </div>
+                    <input id="chkAllowBypass" type="checkbox" checked>
+                  </label>
+                </div>
+                <div class="field form-full">
+                  <label class="switch-row" for="chkSyncGithub">
+                    <div>
+                      <div style="font-size:12.5px;font-weight:800;">Cadangkan ke GitHub (kotakhub-config.json)</div>
+                      <div class="form-hint">Menahan pengunjung baru bahkan saat Apps Script sedang lambat atau re-deploy.</div>
+                    </div>
+                    <input id="chkSyncGithub" type="checkbox" checked>
+                  </label>
+                </div>
+                <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="submit" id="btnSaveMtnConfig" class="btn btn-primary" style="flex:1 1 200px;">Simpan Konfigurasi</button>
+                  <button type="button" id="btnSaveAndEnable" class="btn btn-danger">Simpan &amp; Aktifkan</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">LIVE PREVIEW</h3>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" id="btnPvDesktop" class="btn btn-sm btn-primary">Desktop</button>
+                  <button type="button" id="btnPvMobile" class="btn btn-sm">HP</button>
+                </div>
+              </div>
+              <div class="preview-frame-outer">
+                <div id="pvFrame" class="preview-frame">
+                  <div class="mtn-head">
+                    <div class="mtn-gear-wrap" aria-hidden="true">
+                      <svg class="mtn-gear-svg" viewBox="0 0 16 16" fill="none">
+                        <rect x="6" y="1" width="4" height="2" fill="#1A1A2E"/><rect x="6" y="13" width="4" height="2" fill="#1A1A2E"/>
+                        <rect x="1" y="6" width="2" height="4" fill="#1A1A2E"/><rect x="13" y="6" width="2" height="4" fill="#1A1A2E"/>
+                        <rect x="3" y="3" width="2" height="2" fill="#1A1A2E"/><rect x="11" y="3" width="2" height="2" fill="#1A1A2E"/>
+                        <rect x="3" y="11" width="2" height="2" fill="#1A1A2E"/><rect x="11" y="11" width="2" height="2" fill="#1A1A2E"/>
+                        <rect x="4" y="4" width="8" height="8" fill="#1A1A2E"/><rect x="6" y="6" width="4" height="4" fill="#FFE066"/>
+                      </svg>
+                    </div>
+                    <div style="min-width:0;flex:1;">
+                      <span class="badge badge-peach badge-pixel">MAINTENANCE MODE</span>
+                      <div id="pvTitle" class="mtn-title">Sedang Maintenance</div>
+                    </div>
+                  </div>
+                  <div class="mtn-body">
+                    <p id="pvMsg" class="mtn-msg">Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!</p>
+                    <div id="pvCountdown" class="mtn-countdown hidden">
+                      <div class="mtn-cd-cell"><span id="pvCdD" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Hari</span></div>
+                      <div class="mtn-cd-cell"><span id="pvCdH" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Jam</span></div>
+                      <div class="mtn-cd-cell"><span id="pvCdM" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Menit</span></div>
+                      <div class="mtn-cd-cell"><span id="pvCdS" class="mtn-cd-num">00</span><span class="mtn-cd-lbl">Detik</span></div>
+                    </div>
+                    <div id="pvEtaText" class="form-hint hidden" style="color:var(--ink-soft);font-weight:700;"></div>
+                    <div style="display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ink-muted);">
+                      <span class="live-dot" style="background:#FF8787;width:9px;height:9px;"></span>
+                      <span>Memeriksa status otomatis setiap 5 detik...</span>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <span class="btn btn-mint btn-sm" style="flex:1;pointer-events:none;">Cek Status Sekarang</span>
+                      <span id="pvBypassBtn" class="btn btn-lilac btn-sm" style="pointer-events:none;">Masuk Admin</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <p class="form-hint" style="margin-top:10px;">Ini adalah tampilan asli yang akan langsung muncul di layar pengguna <strong>savingiki.my.id</strong> ketika mode Maintenance aktif.</p>
-        </div>
-      </section>
 
-      <!-- Bottom Grid: Global Integration Control + History Log -->
-      <section class="main-grid">
-        <!-- Integration Control -->
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">KONTROL INTEGRASI SERVER PUSAT</h3>
-            <span id="intBadge" class="badge badge-mint">Aktif</span>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">RIWAYAT MAINTENANCE (25 TERAKHIR)</h3>
+              <button type="button" id="btnReloadLog" class="btn btn-sm btn-blue">Muat Ulang</button>
+            </div>
+            <div id="logList" class="item-list scroll-box"></div>
           </div>
-          <form id="intForm" class="form-grid">
-            <div class="field form-full">
-              <label for="intWebAppUrl">Link Web App Google Apps Script Utama (<code>/exec</code>)</label>
-              <input id="intWebAppUrl" class="input mono" type="url" required placeholder="https://script.google.com/macros/s/AKfycb.../exec">
-            </div>
-            <div class="field">
-              <label for="intGhRepo">Repo GitHub Pages</label>
-              <input id="intGhRepo" class="input mono" type="text" required value="rizkystudying-rgb/savingiki" placeholder="owner/repo">
-            </div>
-            <div class="field">
-              <label for="intGhToken">GitHub Token <span id="intGhTokBadge" class="badge badge-blue" style="margin-left:4px;">Opsional</span></label>
-              <input id="intGhToken" class="input mono" type="password" placeholder="Kosongkan jika sudah di server">
-            </div>
-            <div class="form-full" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
-              <button type="submit" id="btnIntConnect" class="btn btn-mint btn-sm">Hubungkan / Sinkron Baru</button>
-              <button type="button" id="btnIntDisconnect" class="btn btn-danger btn-sm">Putuskan Semua Perangkat</button>
-              <button type="button" id="btnIntSaveLocal" class="btn btn-cream btn-sm">Simpan URL di Panel Ini</button>
-            </div>
-          </form>
-          <p class="form-hint" style="margin-top:10px;">Gunakan tombol <strong>Putuskan Semua Perangkat</strong> hanya jika Anda ingin memutus koneksi database dari seluruh HP/Laptop sekaligus (berbeda dengan Maintenance Mode yang hanya menampilkan layar perbaikan).</p>
-        </div>
+        </section>
 
-        <!-- Maintenance Log -->
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">RIWAYAT MAINTENANCE (25 TERAKHIR)</h3>
-            <button type="button" id="btnReloadLog" class="btn btn-sm btn-blue">Muat Ulang</button>
+        <!-- ================= TAB 3: SERVER & INTEGRASI ================= -->
+        <section id="tab-server" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">KONEKSI SERVER APPS SCRIPT (SINKRON SEMUA PERANGKAT)</h2>
+                <p class="form-hint mt-6">Sekali disimpan di sini, otomatis tersambung ke <strong>semua HP &amp; Laptop</strong> lewat GitHub Pages (<code>kotakhub-config.json</code>).</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span id="intBadge" class="badge badge-mint">Aktif</span>
+                <span id="intGhTokBadge" class="badge badge-blue">Cek...</span>
+              </div>
+            </div>
+            <form id="intForm" class="form-grid">
+              <div class="field form-full">
+                <label for="intWebAppUrl">Link Web App Google Apps Script Utama (<code>/exec</code>) *</label>
+                <input id="intWebAppUrl" class="input mono" type="url" required placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+              </div>
+              <div class="field">
+                <label for="intGhRepo">Repo GitHub Pages</label>
+                <input id="intGhRepo" class="input mono" type="text" required value="rizkystudying-rgb/savingiki" placeholder="owner/repo">
+              </div>
+              <div class="field">
+                <label for="intGhToken">GitHub Token (Cukup 1x di Awal)</label>
+                <input id="intGhToken" class="input mono" type="password" placeholder="github_pat_... (kosongkan jika sudah tersimpan)">
+              </div>
+              <div class="form-full" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" id="btnIntConnect" class="btn btn-mint btn-sm">Simpan ke Semua Perangkat</button>
+                <button type="button" id="btnIntPing" class="btn btn-blue btn-sm">Tes Koneksi</button>
+                <button type="button" id="btnIntSaveLocal" class="btn btn-cream btn-sm">Simpan Lokal Panel Ini</button>
+                <button type="button" id="btnCopyAutoUrl" class="btn btn-primary btn-sm">Salin Link Auto-Connect</button>
+                <button type="button" id="btnIntDisconnect" class="btn btn-danger btn-sm">Putuskan Semua Perangkat</button>
+              </div>
+            </form>
+            <details class="help-box mt-12">
+              <summary>Cara buat GitHub Fine-Grained Token gratis (30 detik)</summary>
+              <div class="form-hint mt-8" style="color:var(--ink);line-height:1.6;">
+                1. GitHub &rarr; Foto profil kanan atas &rarr; <strong>Settings</strong> &rarr; <strong>Developer settings</strong>.<br>
+                2. <strong>Personal access tokens &rarr; Fine-grained tokens &rarr; Generate new token</strong>.<br>
+                3. Repository access: <strong>Only select repositories</strong> &rarr; pilih <code>rizkystudying-rgb/savingiki</code>.<br>
+                4. Repository permissions &rarr; <strong>Contents</strong> = <strong>Read and write</strong> &rarr; Generate token.<br>
+                5. Tempel di kolom GitHub Token di atas 1x saja (tersimpan tersembunyi di server Apps Script).
+              </div>
+            </details>
           </div>
-          <div id="logList" class="log-list">
-            <div class="form-hint">Belum ada riwayat perubahan maintenance.</div>
+        </section>
+
+        <!-- ================= TAB 4: PROFIL & KEAMANAN ================= -->
+        <section id="tab-security" class="tab-panel hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h2 class="card-title mb-12">PROFIL WORKSPACE</h2>
+              <form id="settingsForm" class="item-list">
+                <div class="field">
+                  <label for="setAppName">Nama Aplikasi</label>
+                  <input id="setAppName" class="input" type="text" required placeholder="KotakHub">
+                </div>
+                <div class="field">
+                  <label for="setOwnerName">Nama Pemilik</label>
+                  <input id="setOwnerName" class="input" type="text" required placeholder="Nama Anda">
+                </div>
+                <div class="field">
+                  <label for="setCurrency">Simbol Mata Uang</label>
+                  <input id="setCurrency" class="input mono" type="text" required placeholder="Rp">
+                </div>
+                <button type="submit" id="btnSaveSettings" class="btn btn-primary">Simpan Profil</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-12">GANTI PIN ADMIN</h2>
+              <form id="changePinForm" class="item-list">
+                <div class="field">
+                  <label for="oldPinInput">PIN Admin Lama</label>
+                  <input id="oldPinInput" class="input mono" type="password" inputmode="numeric" maxlength="6" required>
+                </div>
+                <div class="field">
+                  <label for="newPinInput">PIN Baru (4-6 digit angka)</label>
+                  <input id="newPinInput" class="input mono" type="password" inputmode="numeric" maxlength="6" required>
+                </div>
+                <div class="field">
+                  <label for="confirmNewPinInput">Ulangi PIN Baru</label>
+                  <input id="confirmNewPinInput" class="input mono" type="password" inputmode="numeric" maxlength="6" required>
+                </div>
+                <button type="submit" id="btnChangePin" class="btn btn-lilac">Perbarui PIN Admin</button>
+              </form>
+              <p class="form-hint mt-8">Lupa PIN Admin? Buka editor Google Apps Script lalu jalankan <code>resetAdminPinKeDefault()</code>.</p>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">KELOLA PIN CUSTOM (AKSES TERBATAS)</h2>
+                <p class="form-hint mt-6">Perubahan izin menu / Viewer-Editor langsung aktif <strong>real-time</strong> di perangkat pemakai tanpa perlu refresh.</p>
+              </div>
+              <button type="button" id="btnAddCustomPin" class="btn btn-mint btn-sm">+ Buat PIN Custom</button>
+            </div>
+            <div id="aksesPinList" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">MONITORING LOGIN &amp; RIWAYAT PERANGKAT</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <div class="subtabs">
+                  <button type="button" class="subtab-btn active" data-logtab="online">ONLINE (<span id="logOnlineCount">0</span>)</button>
+                  <button type="button" class="subtab-btn" data-logtab="offline">ARSIP OFFLINE (<span id="logOfflineCount">0</span>)</button>
+                </div>
+                <button type="button" id="btnReloadPinLogs" class="btn btn-blue btn-sm">Muat Ulang</button>
+              </div>
+            </div>
+            <div id="pinLogList" class="item-list scroll-box"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 5: OCR & API DOWNLOADER ================= -->
+        <section id="tab-apis" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">OCR STRUK BELANJA (PILIH METODE SCAN)</h2>
+                <p class="form-hint mt-6">Mesin pembaca foto struk yang dipakai di menu <strong>Tabungan &rarr; Scan Struk</strong> pada web utama.</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span id="driveApiStatus" class="badge">Drive API: Cek...</span>
+                <span id="ocrModeBadge" class="badge badge-yellow">Mode: Drive OCR</span>
+              </div>
+            </div>
+            <form id="receiptModeForm" class="mb-12">
+              <div class="ocr-mode-grid">
+                <label class="ocr-mode-opt">
+                  <input type="radio" name="receiptOcrMode" value="drive" checked>
+                  <div>
+                    <div class="ocr-mode-title">Drive OCR Saja</div>
+                    <div class="ocr-mode-desc">100% gratis tanpa API Key. Memakai Google Drive API.</div>
+                  </div>
+                </label>
+                <label class="ocr-mode-opt">
+                  <input type="radio" name="receiptOcrMode" value="gemini">
+                  <div>
+                    <div class="ocr-mode-title">Gemini API Key Saja</div>
+                    <div class="ocr-mode-desc">Langsung baca foto. Lebih tahan struk buram/miring.</div>
+                  </div>
+                </label>
+                <label class="ocr-mode-opt">
+                  <input type="radio" name="receiptOcrMode" value="hybrid">
+                  <div>
+                    <div class="ocr-mode-title">Keduanya (Hybrid)</div>
+                    <div class="ocr-mode-desc">Drive OCR + Gemini verifikasi silang. Paling akurat.</div>
+                  </div>
+                </label>
+              </div>
+              <button type="submit" id="btnSaveReceiptMode" class="btn btn-primary btn-sm mt-12">Simpan Mode Scan</button>
+            </form>
+            <form id="geminiKeyForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+              <div class="field" style="flex:1 1 240px;">
+                <label for="geminiKeyInput">Gemini API Key <span id="geminiKeyStatus" class="badge" style="margin-left:6px;">Belum diisi</span></label>
+                <input id="geminiKeyInput" class="input mono" type="password" placeholder="AIza...">
+              </div>
+              <button type="submit" id="btnSaveGeminiKey" class="btn btn-blue btn-sm">Simpan Key</button>
+              <button type="button" id="btnDelGeminiKey" class="btn btn-danger btn-sm hidden">Hapus Key</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">KELOLA API DOWNLOADER (MP3 / MP4 / PDF / CUSTOM)</h2>
+                <p class="form-hint mt-6">Dipindahkan penuh dari web utama. Header / API Key disimpan aman di server (<code>ScriptProperties</code>) &amp; langsung aktif di menu <strong>Downloader</strong> pada <strong>savingiki.my.id</strong>.</p>
+              </div>
+              <button type="button" id="btnAddDlApi" class="btn btn-mint btn-sm">+ Tambah API</button>
+            </div>
+            <div id="dlApiList" class="grid-2"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 6: DATABASE & GOOGLE DRIVE ================= -->
+        <section id="tab-database" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">DATABASE &amp; GOOGLE DRIVE</h2>
+              <span class="badge badge-mint">Non-Destruktif</span>
+            </div>
+            <div class="form-grid">
+              <div class="card card-flat tone-cream">
+                <div class="stat-label">Google Sheets Database</div>
+                <div id="infoSheetName" class="item-title mt-8">-</div>
+                <a id="infoSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary mt-12 hidden">Buka Google Sheets ↗</a>
+              </div>
+              <div class="card card-flat tone-blue">
+                <div class="stat-label">Folder Drive Utama</div>
+                <div id="infoFolderName" class="item-title mt-8">-</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                  <a id="infoFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm hidden">Drive Utama</a>
+                  <a id="infoMateriFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hidden">Materi &amp; PPT</a>
+                  <a id="infoReceiptFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-mint btn-sm hidden">Struk</a>
+                  <a id="infoPdfFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-lilac btn-sm hidden">Laporan PDF</a>
+                  <a id="infoMusicFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm hidden">Musik</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="field mt-12">
+              <label for="customDriveFolderInp">Link / ID Folder Drive Utama (Opsional — kosongkan untuk default <code>KotakHub Files</code>)</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="customDriveFolderInp" class="input" style="flex:1 1 240px;" placeholder="https://drive.google.com/drive/folders/...">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveDriveFolder">Simpan Folder Drive</button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="btn btn-mint btn-sm" id="btnRunMigrate">Cek &amp; Sinkron Struktur Database</button>
+              <button type="button" class="btn btn-blue btn-sm" id="btnSyncDriveNow">Rapikan &amp; Sinkron Drive</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnEnableDriveTrigger">Auto-Sinkron Drive (5 mnt)</button>
+              <button type="button" class="btn btn-cream btn-sm" id="btnClearPanelCache">Refresh Data Panel</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <!-- Custom Confirm Modal -->
+  <!-- Custom Modal -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-box" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -905,7 +1107,6 @@
     </div>
   </div>
 
-  <!-- Toasts -->
   <div id="toastWrap" class="toast-wrap"></div>
 
   <script>
@@ -913,10 +1114,34 @@
   'use strict';
 
   var DEFAULT_GH_REPO = 'rizkystudying-rgb/savingiki';
+  var MAIN_SITE_URL = 'https://savingiki.my.id';
   var GH_CONFIG_FILE = 'kotakhub-config.json';
   var KEY_API_URL = 'kh_dev_api_url_v1';
   var KEY_TOKEN = 'kh_dev_admin_token_v1';
   var KEY_REPO = 'kh_dev_gh_repo_v1';
+
+  var TAB_META = {
+    overview: { title: 'OVERVIEW', titleDoc: 'Overview', sub: 'Pusat kendali penuh KotakHub & savingiki.my.id' },
+    maintenance: { title: 'MAINTENANCE', titleDoc: 'Maintenance', sub: 'Potong akses real-time, preview layar, & riwayat perubahan' },
+    server: { title: 'SERVER & INTEGRASI', titleDoc: 'Server & Integrasi', sub: 'Koneksi Web App Apps Script & sinkronisasi GitHub semua perangkat' },
+    security: { title: 'PROFIL & KEAMANAN', titleDoc: 'Profil & Keamanan', sub: 'Profil workspace, PIN Admin, PIN Custom, & monitoring perangkat online' },
+    apis: { title: 'OCR & API DOWNLOADER', titleDoc: 'OCR & API', sub: 'Mesin scan struk & daftar API Downloader (MP3/MP4/PDF/Custom)' },
+    database: { title: 'DATABASE & DRIVE', titleDoc: 'Database & Drive', sub: 'Google Sheets, struktur subfolder Drive, migrasi & auto-sinkron' }
+  };
+
+  var MENU_OPTIONS = [
+    { key: 'beranda', label: 'Beranda' },
+    { key: 'materi', label: 'Materi & PPT' },
+    { key: 'akademik', label: 'Tugas & Jadwal' },
+    { key: 'tabungan', label: 'Tabungan & Tagihan' },
+    { key: 'xauusd', label: 'XAUUSD' },
+    { key: 'rutinitas', label: 'Rutinitas (Sholat/Gym/Puasa)' },
+    { key: 'pomodoro', label: 'Fokus Pomodoro' },
+    { key: 'playlist', label: 'Playlist Musik' },
+    { key: 'downloader', label: 'Downloader' },
+    { key: 'kumpulanlink', label: 'Link & Bookmark' },
+    { key: 'catatan', label: 'Catatan & Proyek' }
+  ];
 
   var PRESETS = {
     update: {
@@ -944,6 +1169,12 @@
     hasGithubSync: false,
     integrationActive: true,
     latencyMs: 0,
+    activeTab: 'overview',
+    logTab: 'online',
+    settings: null,
+    pins: [],
+    pinLogs: { onlineItems: [], offlineItems: [], onlineCount: 0, offlineCount: 0 },
+    dlApis: [],
     maintenance: {
       enabled: false,
       title: 'Sedang Maintenance',
@@ -956,7 +1187,7 @@
     logs: [],
     pollTimer: null,
     pollBusy: false,
-    previewTimer: null
+    clockTimer: null
   };
 
   function $(id) { return document.getElementById(id); }
@@ -970,6 +1201,21 @@
       .replace(/'/g, '&#39;');
   }
 
+  function safeUrl(u) {
+    var s = String(u || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function updateDocTitle() {
+    var ls = $('lockScreen');
+    if (ls && !ls.classList.contains('hidden')) {
+      document.title = 'Masuk PIN - KotakHub DEV';
+      return;
+    }
+    var m = TAB_META[state.activeTab] || TAB_META.overview;
+    document.title = m.titleDoc + ' - KotakHub DEV';
+  }
+
   function showToast(msg, type) {
     var wrap = $('toastWrap');
     if (!wrap) return;
@@ -977,9 +1223,7 @@
     el.className = 'toast toast-' + (type || 'info');
     el.textContent = String(msg || '');
     wrap.appendChild(el);
-    setTimeout(function() {
-      if (el.parentNode) el.parentNode.removeChild(el);
-    }, 3800);
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
   }
 
   function setBtnBusy(btn, busy, label) {
@@ -1013,11 +1257,9 @@
       else localStorage.removeItem(KEY_API_URL);
     } catch (e) {}
   }
-
   function getSavedApiUrl() {
     try { return String(localStorage.getItem(KEY_API_URL) || '').trim(); } catch (e) { return ''; }
   }
-
   function saveToken(tok) {
     state.token = String(tok || '').trim();
     try {
@@ -1030,56 +1272,72 @@
       }
     } catch (e) {}
   }
-
   function getSavedToken() {
-    try {
-      return String(sessionStorage.getItem(KEY_TOKEN) || localStorage.getItem(KEY_TOKEN) || '').trim();
-    } catch (e) {
-      return '';
-    }
+    try { return String(sessionStorage.getItem(KEY_TOKEN) || localStorage.getItem(KEY_TOKEN) || '').trim(); } catch (e) { return ''; }
   }
-
   function saveRepo(repo) {
     var clean = String(repo || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
     state.githubRepo = clean || DEFAULT_GH_REPO;
     try { localStorage.setItem(KEY_REPO, state.githubRepo); } catch (e) {}
     return state.githubRepo;
   }
-
   function getSavedRepo() {
     try { return String(localStorage.getItem(KEY_REPO) || DEFAULT_GH_REPO).trim() || DEFAULT_GH_REPO; } catch (e) { return DEFAULT_GH_REPO; }
   }
 
-  /* Custom Modal */
-  function openConfirm(title, message, confirmLabel, btnClass, onConfirm) {
-    $('modalTitle').textContent = title;
-    $('modalBody').innerHTML = esc(message);
-    $('modalFoot').innerHTML =
-      '<button type="button" class="btn btn-sm" id="mdlCancel">Batal</button>' +
-      '<button type="button" class="btn btn-sm ' + (btnClass || 'btn-danger') + '" id="mdlOk">' + esc(confirmLabel || 'Ya, Lanjutkan') + '</button>';
-    $('modalBackdrop').classList.remove('hidden');
-    $('mdlCancel').addEventListener('click', closeModal);
-    $('mdlOk').addEventListener('click', function() {
-      var b = this;
-      setBtnBusy(b, true, 'Memproses...');
-      onConfirm(b);
-    });
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { showToast('Berhasil disalin!', 'ok'); }).catch(function() { fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Berhasil disalin!', 'ok'); } catch (e) { showToast('Gagal menyalin teks.', 'error'); }
+    document.body.removeChild(ta);
   }
 
+  /* Custom Modal */
+  function openModal(title, bodyHtml, footHtml, onReady) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = bodyHtml || '';
+    $('modalFoot').innerHTML = footHtml || '';
+    $('modalBackdrop').classList.remove('hidden');
+    if (onReady) onReady();
+  }
+  function openConfirm(title, message, confirmLabel, btnClass, onConfirm) {
+    openModal(
+      title,
+      '<div>' + esc(message) + '</div>',
+      '<button type="button" class="btn btn-sm" id="mdlCancel">Batal</button>' +
+      '<button type="button" class="btn btn-sm ' + (btnClass || 'btn-danger') + '" id="mdlOk">' + esc(confirmLabel || 'Ya, Lanjutkan') + '</button>',
+      function() {
+        $('mdlCancel').addEventListener('click', closeModal);
+        $('mdlOk').addEventListener('click', function() {
+          var b = this;
+          setBtnBusy(b, true, 'Memproses...');
+          onConfirm(b);
+        });
+      }
+    );
+  }
   function closeModal() {
     $('modalBackdrop').classList.add('hidden');
     $('modalBody').innerHTML = '';
     $('modalFoot').innerHTML = '';
   }
 
-  /* API Caller (POST text/plain -> bebas CORS di GAS Web App) */
+  /* API Caller */
   function callGas(action, args, cb, customUrl) {
     var target = customUrl || state.apiUrl;
     var chk = validateGasUrl(target);
-    if (!chk.ok) {
-      cb({ ok: false, error: chk.error });
-      return;
-    }
+    if (!chk.ok) { cb({ ok: false, error: chk.error }); return; }
     var t0 = Date.now();
     fetch(chk.url, {
       method: 'POST',
@@ -1100,7 +1358,13 @@
         return;
       }
       if (!parsed.ok) {
-        cb({ ok: false, error: parsed.error || 'Terjadi kesalahan server.', ms: Math.max(1, Date.now() - t0) });
+        var em = parsed.error || 'Terjadi kesalahan server.';
+        if (em.indexOf('UNAUTHORIZED') !== -1) {
+          saveToken('');
+          showLock('Sesi Admin berakhir. Silakan masukkan PIN Admin kembali.');
+          return;
+        }
+        cb({ ok: false, error: em, ms: Math.max(1, Date.now() - t0) });
         return;
       }
       state.latencyMs = Math.max(1, Date.now() - t0);
@@ -1110,13 +1374,12 @@
     });
   }
 
-  /* Fetch kotakhub-config.json (API + fallback raw GitHub agar kebal rate limit) */
+  /* GitHub config discovery */
   function discoverGithubConfig(repo, cb) {
     var cleanRepo = saveRepo(repo);
     var ts = Date.now();
     var apiEndpoint = 'https://api.github.com/repos/' + cleanRepo + '/contents/' + GH_CONFIG_FILE + '?ts=' + ts;
     var rawEndpoint = 'https://raw.githubusercontent.com/' + cleanRepo + '/main/' + GH_CONFIG_FILE + '?ts=' + ts;
-
     function tryRaw() {
       fetch(rawEndpoint, { cache: 'no-store' }).then(function(r) {
         return r.ok ? r.json() : null;
@@ -1125,27 +1388,22 @@
         else cb({ found: false });
       }).catch(function() { cb({ found: false }); });
     }
-
     fetch(apiEndpoint, { cache: 'no-store' }).then(function(r) {
       if (r.status === 404) return { missing: true };
       if (!r.ok) return { retryRaw: true };
       return r.json();
     }).then(function(pack) {
-      if (!pack || pack.missing) { tryRaw(); return; }
-      if (pack.retryRaw || !pack.content) { tryRaw(); return; }
+      if (!pack || pack.missing || pack.retryRaw || !pack.content) { tryRaw(); return; }
       try {
         var b64 = String(pack.content).replace(/\s+/g, '');
         var jsonText = decodeURIComponent(escape(atob(b64)));
         cb({ found: true, cfg: JSON.parse(jsonText), source: 'api' });
-      } catch (e) {
-        tryRaw();
-      }
+      } catch (e) { tryRaw(); }
     }).catch(tryRaw);
   }
 
-  /* Date & Countdown Helpers */
+  /* Date & Clock Helpers */
   function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
-
   function parseEtaMs(etaIso) {
     var s = String(etaIso || '').trim();
     if (!s) return NaN;
@@ -1155,15 +1413,11 @@
     var ms = Date.parse(norm);
     return isNaN(ms) ? NaN : ms;
   }
-
   function toDatetimeLocalVal(etaIso) {
-    var s = String(etaIso || '').trim();
-    if (!s) return '';
-    var norm = s.replace(' ', 'T');
-    var m = norm.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
+    var s = String(etaIso || '').trim().replace(' ', 'T');
+    var m = s.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
     return m ? m[1] : '';
   }
-
   function formatEtaId(etaIso) {
     var ms = parseEtaMs(etaIso);
     if (isNaN(ms)) return etaIso || '';
@@ -1171,44 +1425,165 @@
       return new Date(ms).toLocaleString('id-ID', {
         day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
       }) + ' WIB';
-    } catch (e) {
-      return etaIso;
-    }
+    } catch (e) { return etaIso; }
   }
-
+  function tickClockAndPreview() {
+    try {
+      var now = new Date();
+      $('topClockBadge').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Jakarta' }).replace(/\./g, ':') + ' WIB';
+    } catch (e) {}
+    renderPreview();
+  }
   function updatePinDots() {
     var len = ($('loginPinInput').value || '').length;
     var html = '';
-    for (var i = 0; i < 6; i++) {
-      html += '<span class="pin-dot' + (i < len ? ' filled' : '') + '"></span>';
-    }
+    for (var i = 0; i < 6; i++) html += '<span class="pin-dot' + (i < len ? ' filled' : '') + '"></span>';
     $('pinDots').innerHTML = html;
   }
 
-  /* Render UI */
+  /* Navigation */
+  function switchTab(tab) {
+    if (!TAB_META[tab]) tab = 'overview';
+    state.activeTab = tab;
+    closeMobileSidebar();
+    var panels = document.querySelectorAll('.tab-panel');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('hidden', panels[i].id !== 'tab-' + tab);
+    }
+    var btns = document.querySelectorAll('.nav-btn[data-tab]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tab);
+    }
+    $('pageTitle').textContent = TAB_META[tab].title;
+    $('pageSub').textContent = TAB_META[tab].sub;
+    updateDocTitle();
+    if (tab === 'apis') loadDownloaderApis();
+    if (tab === 'security') { loadSettingsData(); loadPinsAndLogs(); }
+    if (tab === 'database') loadSettingsData();
+  }
+  function closeMobileSidebar() {
+    $('sidebar').classList.remove('is-open');
+    $('sidebarBackdrop').classList.remove('is-open');
+  }
+
+  /* Renderers */
+  function renderStatusAll() {
+    var m = state.maintenance || {};
+    var isOn = !!m.enabled;
+    var s = state.settings || {};
+
+    $('topStatusBadge').className = 'badge ' + (isOn ? 'badge-peach' : 'badge-mint');
+    $('topStatusBadge').textContent = isOn ? 'MAINTENANCE' : 'ONLINE';
+    $('navMtnPill').textContent = isOn ? 'MTN' : 'LIVE';
+    $('navMtnPill').style.background = isOn ? '#FFB3B3' : '#8CE99A';
+
+    var onCnt = state.pinLogs.onlineCount || 0;
+    $('navOnlinePill').textContent = String(onCnt);
+    $('kpiOnlineVal').textContent = String(onCnt);
+
+    var actApis = 0;
+    for (var ai = 0; ai < state.dlApis.length; ai++) {
+      if (state.dlApis[ai].status === 'Aktif') actApis++;
+    }
+    $('navApiPill').textContent = String(actApis);
+    $('kpiApiCountVal').textContent = String(actApis);
+    $('kpiApiCountMeta').textContent = 'Total ' + state.dlApis.length + ' provider';
+    $('kpiPinCountVal').textContent = String(state.pins.length);
+
+    $('kpiWebCard').className = 'stat-card ' + (isOn ? 'tone-peach' : 'tone-mint');
+    $('kpiWebVal').textContent = isOn ? 'MAINTENANCE' : 'ONLINE';
+    $('kpiWebMeta').textContent = m.updatedAt ? ('Update: ' + m.updatedAt) : 'Belum pernah diubah';
+
+    $('kpiSrvCard').className = 'stat-card ' + (state.integrationActive ? 'tone-blue' : 'tone-peach');
+    $('kpiSrvVal').textContent = state.integrationActive ? 'TERHUBUNG' : 'TERPUTUS';
+    $('kpiSrvMeta').textContent = state.latencyMs ? (state.latencyMs + ' ms') : 'Siap';
+
+    $('kpiGhCard').className = 'stat-card ' + (state.hasGithubSync ? 'tone-lilac' : 'tone-cream');
+    $('kpiGhVal').textContent = state.hasGithubSync ? 'AKTIF' : 'BELUM ADA';
+    $('kpiGhMeta').textContent = state.githubRepo || DEFAULT_GH_REPO;
+
+    var modeLabel = { drive: 'DRIVE OCR', gemini: 'GEMINI AI', hybrid: 'HYBRID' };
+    var om = (s.receiptOcrMode || 'drive').toLowerCase();
+    $('kpiOcrVal').textContent = modeLabel[om] || 'DRIVE OCR';
+    $('kpiOcrMeta').textContent = 'Drive API: ' + (s.hasDriveApi ? 'Aktif' : 'Belum Aktif') + ' | Key: ' + (s.hasGeminiKey ? 'Ada' : 'Kosong');
+
+    var appN = s.appName || 'KotakHub';
+    var ownN = s.ownerName || 'Admin';
+    $('heroAppBadge').textContent = appN;
+    $('heroGreeting').textContent = 'Halo, ' + ownN + '!';
+    $('sideOwnerSub').textContent = appN + ' Control Center';
+
+    // Master maintenance card
+    $('masterSwitchCard').className = 'master-card ' + (isOn ? 'tone-peach' : 'tone-mint');
+    $('masterDot').style.background = isOn ? '#FF6B6B' : '#5FD673';
+    $('masterBadge').className = 'badge badge-pixel ' + (isOn ? 'badge-yellow' : 'badge-blue');
+    $('masterBadge').textContent = isOn ? 'MAINTENANCE AKTIF' : 'LIVE & ONLINE';
+    $('masterTitle').textContent = isOn ? 'savingiki.my.id Sedang Dipotong ke Maintenance' : 'Website Utama Berjalan Normal';
+    $('masterDesc').textContent = isOn
+      ? ('Judul aktif: "' + (m.title || 'Sedang Maintenance') + '" — Bypass web utama: ' + (m.allowAdminBypass !== false ? 'AKTIF' : 'MATI') + '. Panel DEV tetap aktif penuh.')
+      : 'Tekan tombol di kanan untuk langsung memotong semua pengguna aktif di savingiki.my.id ke layar Maintenance secara real-time.';
+    var bTog = $('btnQuickToggleMtn');
+    bTog.className = 'btn btn-lg ' + (isOn ? 'btn-mint' : 'btn-danger');
+    bTog.textContent = isOn ? 'MATIKAN MAINTENANCE' : 'AKTIFKAN MAINTENANCE';
+
+    // Integration tab badges
+    $('intBadge').className = 'badge ' + (state.integrationActive ? 'badge-mint' : 'badge-peach');
+    $('intBadge').textContent = state.integrationActive ? 'Aktif' : 'Terputus';
+    $('intGhTokBadge').className = 'badge ' + (state.hasGithubSync ? 'badge-mint' : 'badge-yellow');
+    $('intGhTokBadge').textContent = state.hasGithubSync ? ('Token: ' + (s.githubTokenMask || 'Tersimpan')) : 'Token Belum Diisi';
+    if (document.activeElement !== $('intWebAppUrl')) $('intWebAppUrl').value = state.apiUrl || '';
+    if (document.activeElement !== $('intGhRepo')) $('intGhRepo').value = state.githubRepo || DEFAULT_GH_REPO;
+  }
+
+  function renderSettingsForms() {
+    var s = state.settings;
+    if (!s) return;
+    $('setAppName').value = s.appName || 'KotakHub';
+    $('setOwnerName').value = s.ownerName || 'Mahasiswa';
+    $('setCurrency').value = s.currency || 'Rp';
+
+    // OCR
+    var om = s.receiptOcrMode || 'drive';
+    var radios = document.querySelectorAll('#receiptModeForm input[name="receiptOcrMode"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === om);
+    var mapLbl = { drive: 'Drive OCR', gemini: 'Gemini AI', hybrid: 'Hybrid' };
+    $('ocrModeBadge').textContent = 'Mode: ' + (mapLbl[om] || om);
+    $('driveApiStatus').className = 'badge ' + (s.hasDriveApi ? 'badge-mint' : 'badge-peach');
+    $('driveApiStatus').textContent = s.hasDriveApi ? 'Drive API: Aktif' : 'Drive API: Belum Aktif';
+    $('geminiKeyStatus').className = 'badge ' + (s.hasGeminiKey ? 'badge-mint' : '');
+    $('geminiKeyStatus').textContent = s.hasGeminiKey ? ('Tersimpan (' + (s.geminiKeyMask || 'OK') + ')') : 'Belum diisi';
+    $('btnDelGeminiKey').classList.toggle('hidden', !s.hasGeminiKey);
+
+    // Database & Drive
+    $('infoSheetName').textContent = s.spreadsheetName || '-';
+    $('infoFolderName').textContent = s.driveFolderName || '-';
+    function bindLink(id, url) {
+      var a = $(id);
+      if (!a) return;
+      var ok = safeUrl(url);
+      if (ok) { a.href = ok; a.classList.remove('hidden'); }
+      else { a.classList.add('hidden'); }
+    }
+    bindLink('infoSheetLink', s.spreadsheetUrl);
+    bindLink('infoFolderLink', s.driveFolderUrl);
+    bindLink('infoMateriFolderLink', s.materiFolderUrl);
+    bindLink('infoReceiptFolderLink', s.receiptFolderUrl);
+    bindLink('infoPdfFolderLink', s.pdfFolderUrl);
+    bindLink('infoMusicFolderLink', s.musicFolderUrl);
+  }
+
   function renderPreview() {
     var title = $('inpMtnTitle').value.trim() || 'Sedang Maintenance';
     var msg = $('inpMtnMessage').value.trim() || 'Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!';
     var etaVal = $('inpMtnEta').value.trim();
-    var allowBp = !!$('chkAllowBypass').checked;
-
     $('pvTitle').textContent = title;
     $('pvMsg').textContent = msg;
-    $('pvBypassBtn').classList.toggle('hidden', !allowBp);
-
+    $('pvBypassBtn').classList.toggle('hidden', !$('chkAllowBypass').checked);
     var cdWrap = $('pvCountdown');
     var etaTxt = $('pvEtaText');
-    if (!etaVal) {
-      cdWrap.classList.add('hidden');
-      etaTxt.classList.add('hidden');
-      return;
-    }
+    if (!etaVal) { cdWrap.classList.add('hidden'); etaTxt.classList.add('hidden'); return; }
     var ms = parseEtaMs(etaVal);
-    if (isNaN(ms)) {
-      cdWrap.classList.add('hidden');
-      etaTxt.classList.add('hidden');
-      return;
-    }
+    if (isNaN(ms)) { cdWrap.classList.add('hidden'); etaTxt.classList.add('hidden'); return; }
     var diff = Math.max(0, ms - Date.now());
     var total = Math.floor(diff / 1000);
     $('pvCdD').textContent = pad2(Math.floor(total / 86400));
@@ -1217,51 +1592,10 @@
     $('pvCdS').textContent = pad2(total % 60);
     cdWrap.classList.remove('hidden');
     etaTxt.classList.remove('hidden');
-    etaTxt.textContent = diff > 0
-      ? ('Estimasi selesai: ' + formatEtaId(etaVal))
-      : 'Estimasi waktu sudah tercapai.';
+    etaTxt.textContent = diff > 0 ? ('Estimasi selesai: ' + formatEtaId(etaVal)) : 'Estimasi waktu sudah tercapai.';
   }
 
-  function renderStatusAndMaster() {
-    var m = state.maintenance || {};
-    var isOn = !!m.enabled;
-
-    $('statWebCard').className = 'stat-card ' + (isOn ? 'tone-peach' : 'tone-mint');
-    $('statWebVal').textContent = isOn ? 'MAINTENANCE' : 'ONLINE';
-    $('statWebMeta').textContent = m.updatedAt ? ('Update: ' + m.updatedAt) : 'Belum pernah diubah';
-
-    $('statServerCard').className = 'stat-card ' + (state.integrationActive ? 'tone-blue' : 'tone-peach');
-    $('statServerVal').textContent = state.integrationActive ? 'TERHUBUNG' : 'TERPUTUS';
-    $('statServerMeta').textContent = state.latencyMs ? (state.latencyMs + ' ms') : 'Siap';
-
-    $('statGhCard').className = 'stat-card ' + (state.hasGithubSync ? 'tone-mint' : 'tone-cream');
-    $('statGhVal').textContent = state.hasGithubSync ? 'AKTIF' : 'BELUM ADA TOKEN';
-    $('statGhMeta').textContent = state.githubRepo || DEFAULT_GH_REPO;
-
-    $('masterSwitchCard').className = 'master-card ' + (isOn ? 'tone-peach' : 'tone-mint');
-    $('masterDot').style.background = isOn ? '#FF6B6B' : '#5FD673';
-    $('masterBadge').className = 'badge badge-pixel ' + (isOn ? 'badge-yellow' : 'badge-blue');
-    $('masterBadge').textContent = isOn ? 'MAINTENANCE AKTIF' : 'LIVE & ONLINE';
-    $('masterTitle').textContent = isOn
-      ? 'savingiki.my.id Sedang Dipotong ke Maintenance'
-      : 'Website Utama Berjalan Normal';
-    $('masterDesc').textContent = isOn
-      ? ('Judul aktif: "' + (m.title || 'Sedang Maintenance') + '" — Bypass Admin: ' + (m.allowAdminBypass !== false ? 'AKTIF' : 'MATI') + '. Klik tombol untuk langsung membuka akses kembali.')
-      : 'Tekan tombol di kanan untuk langsung memotong semua pengguna aktif di savingiki.my.id ke layar Maintenance secara real-time.';
-
-    var btnTog = $('btnQuickToggleMtn');
-    btnTog.className = 'btn btn-lg ' + (isOn ? 'btn-mint' : 'btn-danger');
-    btnTog.textContent = isOn ? 'MATIKAN MAINTENANCE' : 'AKTIFKAN MAINTENANCE';
-
-    $('intBadge').className = 'badge ' + (state.integrationActive ? 'badge-mint' : 'badge-peach');
-    $('intBadge').textContent = state.integrationActive ? 'Aktif' : 'Terputus';
-    $('intGhTokBadge').className = 'badge ' + (state.hasGithubSync ? 'badge-mint' : 'badge-yellow');
-    $('intGhTokBadge').textContent = state.hasGithubSync ? 'Tersimpan di Server' : 'Isi 1x di Awal';
-    if (document.activeElement !== $('intWebAppUrl')) $('intWebAppUrl').value = state.apiUrl || '';
-    if (document.activeElement !== $('intGhRepo')) $('intGhRepo').value = state.githubRepo || DEFAULT_GH_REPO;
-  }
-
-  function populateFormFromState() {
+  function populateMtnForm() {
     var m = state.maintenance || {};
     $('inpMtnTitle').value = m.title || 'Sedang Maintenance';
     $('inpMtnMessage').value = m.message || 'Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!';
@@ -1270,12 +1604,12 @@
     renderPreview();
   }
 
-  function renderLogs() {
+  function renderMtnLogs() {
     var wrap = $('logList');
     if (!wrap) return;
     var logs = Array.isArray(state.logs) ? state.logs : [];
     if (logs.length === 0) {
-      wrap.innerHTML = '<div class="form-hint">Belum ada riwayat perubahan maintenance.</div>';
+      wrap.innerHTML = '<div class="empty-box"><div class="empty-title">BELUM ADA RIWAYAT</div><div class="form-hint">Perubahan maintenance akan tercatat di sini.</div></div>';
       return;
     }
     var html = '';
@@ -1283,91 +1617,400 @@
       var l = logs[i];
       var bCls = l.action === 'AKTIFKAN' ? 'badge-peach' : (l.action === 'MATIKAN' ? 'badge-mint' : 'badge-blue');
       html +=
-        '<div class="log-item">' +
-          '<div class="log-top">' +
-            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-              '<span class="badge ' + bCls + '">' + esc(l.action || 'UPDATE') + '</span>' +
-              '<strong style="font-size:12.5px;">' + esc(l.title || '-') + '</strong>' +
-              (l.githubSynced ? '<span class="badge badge-lilac">GH Sync</span>' : '') +
-            '</div>' +
+        '<div class="item-row" style="flex-direction:column;gap:4px;">' +
+          '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="badge ' + bCls + '">' + esc(l.action || 'UPDATE') + '</span><strong>' + esc(l.title || '-') + '</strong>' + (l.githubSynced ? '<span class="badge badge-lilac">GH Sync</span>' : '') + '</div>' +
             '<span class="mono muted" style="font-size:11px;">' + esc(l.at || '') + '</span>' +
           '</div>' +
-          (l.message ? '<div class="log-msg">' + esc(l.message) + '</div>' : '') +
-          '<div class="form-hint">Bypass Admin: <strong>' + (l.allowAdminBypass ? 'Ya' : 'Tidak') + '</strong>' + (l.etaIso ? (' &bull; ETA: ' + esc(formatEtaId(l.etaIso))) : '') + ' &bull; Oleh: ' + esc(l.by || 'Admin') + '</div>' +
+          (l.message ? '<div class="form-hint" style="color:var(--ink-soft);">' + esc(l.message) + '</div>' : '') +
+          '<div class="form-hint">Bypass: <strong>' + (l.allowAdminBypass ? 'Ya' : 'Tidak') + '</strong>' + (l.etaIso ? (' &bull; ETA: ' + esc(formatEtaId(l.etaIso))) : '') + ' &bull; ' + esc(l.by || 'Admin') + '</div>' +
         '</div>';
     }
     wrap.innerHTML = html;
   }
 
+  function renderPinsList() {
+    var box = $('aksesPinList');
+    if (!box) return;
+    if (!state.pins.length) {
+      box.innerHTML = '<div class="empty-box"><div class="empty-title">BELUM ADA PIN CUSTOM</div><div class="form-hint">Klik + Buat PIN Custom untuk membuat akses terbatas (contoh: hanya Materi &amp; PPT).</div></div>';
+      return;
+    }
+    var menuLabelMap = {};
+    for (var m = 0; m < MENU_OPTIONS.length; m++) menuLabelMap[MENU_OPTIONS[m].key] = MENU_OPTIONS[m].label;
+    var html = '';
+    for (var i = 0; i < state.pins.length; i++) {
+      var p = state.pins[i];
+      var badges = '';
+      var menus = Array.isArray(p.allowedMenus) ? p.allowedMenus : [];
+      for (var k = 0; k < menus.length; k++) badges += '<span class="badge">' + esc(menuLabelMap[menus[k]] || menus[k]) + '</span>';
+      html +=
+        '<div class="item-row' + (p.status !== 'Aktif' ? ' is-inactive' : '') + (p.onlineCount > 0 ? ' is-online' : '') + '">' +
+          '<div style="min-width:0;flex:1 1 240px;">' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:4px;">' +
+              '<span class="badge ' + (p.status === 'Aktif' ? 'badge-mint' : 'badge-peach') + '">' + esc(p.status) + '</span>' +
+              '<span class="badge ' + (p.accessLevel === 'view' ? 'badge-yellow' : 'badge-blue') + '">' + (p.accessLevel === 'view' ? 'Lihat Saja' : 'Bisa Edit') + '</span>' +
+              (p.onlineCount > 0 ? '<span class="badge badge-mint"><span class="live-dot" style="width:7px;height:7px;background:#16A34A;"></span> ' + p.onlineCount + ' Online</span>' : '') +
+              '<span class="badge mono">' + esc(p.id) + '</span>' +
+            '</div>' +
+            '<div class="item-title">' + esc(p.label) + '</div>' +
+            '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">' + badges + '</div>' +
+          '</div>' +
+          '<div class="item-actions">' +
+            '<button type="button" class="btn btn-sm btn-primary" data-act="edit-pin" data-id="' + esc(p.id) + '">Edit</button>' +
+            '<button type="button" class="btn btn-sm btn-danger" data-act="del-pin" data-id="' + esc(p.id) + '">Hapus</button>' +
+          '</div>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderPinLogRowHtml(l) {
+    return (
+      '<div class="item-row' + (l.isOnline ? ' is-online' : '') + '">' +
+        '<div style="min-width:0;flex:1 1 220px;">' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:3px;">' +
+            (l.isOnline ? '<span class="badge badge-mint"><span class="live-dot" style="width:7px;height:7px;background:#16A34A;"></span> ONLINE</span>' : '<span class="badge">OFFLINE</span>') +
+            '<span class="badge ' + (l.role === 'admin' ? 'badge-yellow' : 'badge-lilac') + '">' + esc(l.pinLabel || l.pinId) + '</span>' +
+            '<span class="badge mono">' + esc(l.deviceInfo || 'Perangkat') + '</span>' +
+          '</div>' +
+          '<div class="form-hint" style="color:var(--ink-soft);">Login: <strong>' + esc(l.loginTime || '-') + '</strong> &bull; Aktif terakhir: <strong>' + esc(l.lastSeen || '-') + '</strong>' + (l.logoutTime ? (' &bull; Keluar: ' + esc(l.logoutTime)) : '') + '</div>' +
+          ((l.ipAddress || l.lokasi) ? '<div class="form-hint mono">IP: ' + esc(l.ipAddress || '-') + ' &bull; Lokasi: ' + esc(l.lokasi || '-') + '</div>' : '') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderPinLogs() {
+    $('logOnlineCount').textContent = String(state.pinLogs.onlineCount || 0);
+    $('logOfflineCount').textContent = String(state.pinLogs.offlineCount || 0);
+
+    var ovBox = $('ovOnlineList');
+    var onList = state.pinLogs.onlineItems || [];
+    if (ovBox) {
+      if (!onList.length) {
+        ovBox.innerHTML = '<div class="form-hint">Tidak ada perangkat lain yang sedang online dalam 95 detik terakhir.</div>';
+      } else {
+        var ovH = '';
+        for (var oi = 0; oi < Math.min(5, onList.length); oi++) ovH += renderPinLogRowHtml(onList[oi]);
+        ovBox.innerHTML = ovH;
+      }
+    }
+
+    var box = $('pinLogList');
+    if (!box) return;
+    var arr = state.logTab === 'online' ? onList : (state.pinLogs.offlineItems || []);
+    if (!arr.length) {
+      box.innerHTML = '<div class="empty-box"><div class="empty-title">' + (state.logTab === 'online' ? 'TIDAK ADA YANG ONLINE' : 'BELUM ADA ARSIP OFFLINE') + '</div></div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < arr.length; i++) html += renderPinLogRowHtml(arr[i]);
+    box.innerHTML = html;
+  }
+
+  function renderDlApis() {
+    var box = $('dlApiList');
+    if (!box) return;
+    if (!state.dlApis.length) {
+      box.innerHTML = '<div class="empty-box" style="grid-column:1/-1;"><div class="empty-title">BELUM ADA API DOWNLOADER</div><div class="form-hint">Klik + Tambah API untuk menambahkan provider baru.</div></div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < state.dlApis.length; i++) {
+      var a = state.dlApis[i];
+      var isAct = a.status === 'Aktif';
+      html +=
+        '<div class="card card-flat' + (isAct ? '' : ' tone-cream') + '" style="display:flex;flex-direction:column;gap:8px;' + (isAct ? '' : 'opacity:0.78;') + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              '<span class="badge badge-pixel badge-aqua">' + esc(a.kategori || 'MP3') + '</span>' +
+              '<span class="badge ' + (isAct ? 'badge-mint' : 'badge-peach') + '">' + esc(a.status) + '</span>' +
+              '<span class="badge mono">' + esc(a.method || 'GET') + '</span>' +
+              (a.builtinKey ? '<span class="badge badge-yellow">Bawaan</span>' : '') +
+              (a.hasCustomHeader ? '<span class="badge badge-lilac">API Key</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="item-title">' + esc(a.nama) + '</div>' +
+          '<div class="form-hint mono" style="word-break:break-all;">' + esc(a.endpointUrl || ('builtin:' + a.builtinKey)) + '</div>' +
+          '<div class="form-hint">' + esc(a.headerHint || 'Tanpa header tambahan') + '</div>' +
+          '<div class="item-actions" style="margin-top:auto;">' +
+            '<button type="button" class="btn btn-sm ' + (isAct ? 'btn-cream' : 'btn-mint') + '" data-act="toggle-api" data-id="' + esc(a.id) + '">' + (isAct ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +
+            '<button type="button" class="btn btn-sm btn-blue" data-act="test-api" data-id="' + esc(a.id) + '">Tes</button>' +
+            '<button type="button" class="btn btn-sm btn-primary" data-act="edit-api" data-id="' + esc(a.id) + '">Edit</button>' +
+            '<button type="button" class="btn btn-sm btn-danger" data-act="del-api" data-id="' + esc(a.id) + '">Hapus</button>' +
+          '</div>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* Data Loaders */
+  function loadSettingsData(cb) {
+    if (!state.token || !state.apiUrl) { if (cb) cb(); return; }
+    callGas('getSettings', [state.token], function(res) {
+      if (res.ok && res.data) {
+        state.settings = res.data;
+        state.hasGithubSync = !!res.data.hasGithubSync;
+        if (res.data.githubRepo) state.githubRepo = res.data.githubRepo;
+        renderSettingsForms();
+        renderStatusAll();
+      }
+      if (cb) cb();
+    });
+  }
+
+  function loadPinsAndLogs(cb) {
+    if (!state.token || !state.apiUrl) { if (cb) cb(); return; }
+    callGas('listAksesPin', [state.token], function(res) {
+      if (res.ok && res.data && Array.isArray(res.data.items)) {
+        state.pins = res.data.items;
+        renderPinsList();
+        renderStatusAll();
+      }
+    });
+    callGas('listLogAksesPin', [state.token, ''], function(res) {
+      if (res.ok && res.data) {
+        state.pinLogs = {
+          onlineItems: res.data.onlineItems || [],
+          offlineItems: res.data.offlineItems || [],
+          onlineCount: res.data.onlineCount || 0,
+          offlineCount: res.data.offlineCount || 0
+        };
+        renderPinLogs();
+        renderStatusAll();
+      }
+      if (cb) cb();
+    });
+  }
+
+  function loadDownloaderApis(cb) {
+    if (!state.token || !state.apiUrl) { if (cb) cb(); return; }
+    callGas('getDownloaderOverview', [state.token], function(res) {
+      if (res.ok && res.data && Array.isArray(res.data.apis)) {
+        state.dlApis = res.data.apis;
+        renderDlApis();
+        renderStatusAll();
+      }
+      if (cb) cb();
+    });
+  }
+
+  function refreshAllData(silent, btnEl) {
+    if (!state.apiUrl) return;
+    if (btnEl) setBtnBusy(btnEl, true, 'Sync...');
+    callGas('getMaintenanceStatus', [], function(res) {
+      if (btnEl) setBtnBusy(btnEl, false);
+      if (!res.ok || !res.data) {
+        if (!silent) showToast((res && res.error) || 'Gagal memuat status.', 'error');
+        return;
+      }
+      if (res.data.maintenance) state.maintenance = res.data.maintenance;
+      state.integrationActive = res.data.integrationActive !== false;
+      state.hasGithubSync = !!res.data.hasGithubSync;
+      if (res.data.githubRepo) state.githubRepo = res.data.githubRepo;
+      renderStatusAll();
+      if (!silent) showToast('Semua data diperbarui (' + res.ms + ' ms).', 'ok');
+    });
+    if (state.token) {
+      callGas('getMaintenanceLog', [state.token, ''], function(r) {
+        if (r.ok && r.data && Array.isArray(r.data.logs)) { state.logs = r.data.logs; renderMtnLogs(); }
+      });
+      loadSettingsData();
+      loadPinsAndLogs();
+      loadDownloaderApis();
+    }
+  }
+
+  /* Modals: PIN Custom, API Downloader, Tes API */
+  function openPinModal(editItem) {
+    var isEdit = !!editItem;
+    var allowedSet = {};
+    var curAllowed = isEdit && Array.isArray(editItem.allowedMenus) ? editItem.allowedMenus : ['materi'];
+    for (var i = 0; i < curAllowed.length; i++) allowedSet[curAllowed[i]] = true;
+    var menuHtml = '<div class="menu-pick-grid">';
+    for (var j = 0; j < MENU_OPTIONS.length; j++) {
+      var opt = MENU_OPTIONS[j];
+      menuHtml += '<label class="menu-pick-item"><input type="checkbox" class="pin-menu-cb" value="' + esc(opt.key) + '"' + (allowedSet[opt.key] ? ' checked' : '') + '><span>' + esc(opt.label) + '</span></label>';
+    }
+    menuHtml += '</div>';
+    var body =
+      '<form id="pinModalForm" class="item-list">' +
+        '<div class="field"><label for="pmLabel">Nama / Label PIN *</label><input id="pmLabel" class="input" required value="' + esc(isEdit ? editItem.label : '') + '" placeholder="Contoh: Teman Kelas PPT"></div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label for="pmPin">' + (isEdit ? 'PIN Baru (kosongkan jika tetap)' : 'PIN Custom (4-6 digit) *') + '</label><input id="pmPin" class="input mono" type="password" inputmode="numeric" maxlength="6" ' + (isEdit ? '' : 'required ') + 'placeholder="123456"></div>' +
+          '<div class="field"><label for="pmAccess">Hak Akses</label><select id="pmAccess" class="select"><option value="view"' + (isEdit && editItem.accessLevel === 'view' ? ' selected' : '') + '>Lihat Saja (Viewer)</option><option value="edit"' + (!isEdit || editItem.accessLevel !== 'view' ? ' selected' : '') + '>Bisa Edit (Editor)</option></select></div>' +
+        '</div>' +
+        '<div class="field"><label for="pmStatus">Status</label><select id="pmStatus" class="select"><option value="Aktif"' + (!isEdit || editItem.status === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (isEdit && editItem.status === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>' +
+        '<div class="field"><label>Halaman yang Boleh Dibuka *</label>' + menuHtml + '</div>' +
+      '</form>';
+    var foot =
+      '<button type="button" class="btn btn-sm" id="pmCancel">Batal</button>' +
+      '<button type="submit" form="pinModalForm" class="btn btn-mint btn-sm" id="pmSave">' + (isEdit ? 'Simpan Perubahan' : 'Buat PIN') + '</button>';
+    openModal(isEdit ? 'EDIT PIN CUSTOM' : 'BUAT PIN CUSTOM BARU', body, foot, function() {
+      $('pmCancel').addEventListener('click', closeModal);
+      $('pinModalForm').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var allowed = [];
+        var cbs = document.querySelectorAll('.pin-menu-cb');
+        for (var ci = 0; ci < cbs.length; ci++) { if (cbs[ci].checked) allowed.push(cbs[ci].value); }
+        var btn = $('pmSave');
+        setBtnBusy(btn, true, 'Menyimpan...');
+        callGas('saveAksesPin', [state.token, {
+          id: isEdit ? editItem.id : '',
+          label: $('pmLabel').value.trim(),
+          pin: $('pmPin').value.trim(),
+          accessLevel: $('pmAccess').value,
+          status: $('pmStatus').value,
+          allowedMenus: allowed
+        }], function(res) {
+          setBtnBusy(btn, false);
+          if (!res.ok) { showToast(res.error, 'error'); return; }
+          closeModal();
+          showToast((res.data && res.data.message) || 'PIN tersimpan!', 'ok');
+          loadPinsAndLogs();
+        });
+      });
+    });
+  }
+
+  function openApiModal(editItem) {
+    var isEdit = !!editItem;
+    var isBuiltin = isEdit && !!editItem.builtinKey;
+    var body =
+      '<form id="dlApiForm"><div class="form-grid">' +
+        '<div class="field form-full"><label for="daNama">Nama API / Layanan *</label><input id="daNama" class="input" required value="' + esc(isEdit ? editItem.nama : '') + '" placeholder="Contoh: Izuka (YT MP4)"></div>' +
+        '<div class="field"><label for="daKat">Kategori / Format * (bebas ketik)</label><input id="daKat" class="input" required list="daKatPresets" value="' + esc(isEdit ? editItem.kategori : 'MP3') + '" placeholder="MP3 / MP4 / PDF"><datalist id="daKatPresets"><option value="MP3"><option value="MP4"><option value="PDF"></datalist></div>' +
+        '<div class="field"><label for="daStatus">Status</label><select id="daStatus" class="select"><option value="Aktif"' + (!isEdit || editItem.status === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (isEdit && editItem.status === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>' +
+        '<div class="field form-full"><label for="daEndpoint">Endpoint URL ' + (isBuiltin ? '(opsional untuk bawaan)' : '*') + '</label><input id="daEndpoint" class="input mono" ' + (isBuiltin ? '' : 'required ') + 'type="url" value="' + esc(isEdit ? (editItem.endpointUrl || '') : '') + '" placeholder="https://my.izuka-api.xyz/api/downloader/ytmp4"></div>' +
+        '<div class="field"><label for="daMethod">Method HTTP</label><select id="daMethod" class="select"><option value="GET"' + (!isEdit || editItem.method === 'GET' ? ' selected' : '') + '>GET</option><option value="POST"' + (isEdit && editItem.method === 'POST' ? ' selected' : '') + '>POST</option></select></div>' +
+        '<div class="field"><label for="daParam">Nama Parameter URL</label><input id="daParam" class="input mono" value="' + esc(isEdit ? (editItem.paramName || 'url') : 'url') + '" placeholder="url"></div>' +
+        '<div class="field form-full"><label for="daLinkPath">Path Link Hasil JSON (pisahkan koma)</label><input id="daLinkPath" class="input mono" value="' + esc(isEdit ? (editItem.jsonLinkPath || '') : 'result.download_url,result.url,data.url,dlink,link,url') + '"></div>' +
+        '<div class="field form-full"><label for="daTitlePath">Path Judul JSON</label><input id="daTitlePath" class="input mono" value="' + esc(isEdit ? (editItem.jsonTitlePath || '') : 'result.title,data.title,title') + '"></div>' +
+        '<div class="field form-full"><label for="daHeaders">Header / API Key JSON (Opsional — aman di server)</label><textarea id="daHeaders" class="textarea mono" style="min-height:66px;" placeholder=\'{"x-api-key":"ISI_KEY"}\'></textarea><div class="form-hint">' + (isEdit && editItem.hasCustomHeader ? 'Header lama sudah tersimpan. Kosongkan jika tidak mengubah.' : 'Kosongkan jika API tanpa API Key.') + '</div></div>' +
+      '</div></form>';
+    var foot =
+      '<button type="button" class="btn btn-sm" id="daCancel">Batal</button>' +
+      '<button type="submit" form="dlApiForm" class="btn btn-primary btn-sm" id="daSave">' + (isEdit ? 'Simpan Perubahan' : 'Simpan API') + '</button>';
+    openModal(isEdit ? 'EDIT API DOWNLOADER' : 'TAMBAH API DOWNLOADER', body, foot, function() {
+      $('daCancel').addEventListener('click', closeModal);
+      $('dlApiForm').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var btn = $('daSave');
+        setBtnBusy(btn, true, 'Menyimpan...');
+        callGas('saveApiDownloader', [state.token, {
+          id: isEdit ? editItem.id : '',
+          nama: $('daNama').value.trim(),
+          kategori: $('daKat').value.trim().toUpperCase() || 'MP3',
+          status: $('daStatus').value,
+          endpointUrl: $('daEndpoint').value.trim(),
+          method: $('daMethod').value,
+          paramName: $('daParam').value.trim() || 'url',
+          jsonLinkPath: $('daLinkPath').value.trim(),
+          jsonTitlePath: $('daTitlePath').value.trim(),
+          builtinKey: isEdit ? (editItem.builtinKey || '') : '',
+          headersJson: $('daHeaders').value.trim()
+        }], function(res) {
+          setBtnBusy(btn, false);
+          if (!res.ok) { showToast(res.error, 'error'); return; }
+          closeModal();
+          showToast((res.data && res.data.message) || 'API tersimpan!', 'ok');
+          loadDownloaderApis();
+        });
+      });
+    });
+  }
+
+  function openTestApiModal(apiObj) {
+    var body =
+      '<form id="testApiForm" class="item-list">' +
+        '<div class="field"><label for="taUrl">URL Sampel untuk Tes <strong>' + esc(apiObj.nama) + '</strong></label><input id="taUrl" class="input mono" type="url" required value="https://youtu.be/dQw4w9WgXcQ"></div>' +
+        '<div id="taOut" class="form-hint"></div>' +
+      '</form>';
+    var foot =
+      '<button type="button" class="btn btn-sm" id="taCancel">Tutup</button>' +
+      '<button type="submit" form="testApiForm" class="btn btn-blue btn-sm" id="taRun">Jalankan Tes</button>';
+    openModal('TES API: ' + apiObj.nama, body, foot, function() {
+      $('taCancel').addEventListener('click', closeModal);
+      $('testApiForm').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var btn = $('taRun');
+        setBtnBusy(btn, true, 'Mengetes...');
+        $('taOut').textContent = 'Menghubungi endpoint API lewat server Apps Script...';
+        callGas('testApiDownloader', [state.token, apiObj.id, $('taUrl').value.trim()], function(res) {
+          setBtnBusy(btn, false);
+          if (!res.ok || !res.data) {
+            $('taOut').innerHTML = '<div class="error-pill">' + esc((res && res.error) || 'Tes gagal.') + '</div>';
+            return;
+          }
+          var d = res.data;
+          if (d.link) {
+            $('taOut').innerHTML = '<div class="info-pill" style="background:#8CE99A;"><strong>SUKSES!</strong><br>Judul: ' + esc(d.title || '-') + '<br><a class="btn btn-sm btn-primary mt-8" href="' + esc(safeUrl(d.link) || '#') + '" target="_blank" rel="noopener noreferrer">Buka Link Hasil ↗</a></div>';
+          } else {
+            $('taOut').innerHTML = '<div class="error-pill">' + esc(d.message || 'Link hasil kosong.') + '</div>';
+          }
+        });
+      });
+    });
+  }
+
+  /* Screen Transitions & Polling */
   function showLock(errMsg) {
     stopPolling();
     $('appShell').classList.add('hidden');
     $('lockScreen').classList.remove('hidden');
-    if (errMsg) {
-      $('loginError').textContent = errMsg;
-      $('loginError').classList.remove('hidden');
-    } else {
-      $('loginError').classList.add('hidden');
-    }
+    if (errMsg) { $('loginError').textContent = errMsg; $('loginError').classList.remove('hidden'); }
+    else { $('loginError').classList.add('hidden'); }
     updatePinDots();
+    updateDocTitle();
   }
 
   function showApp() {
     $('lockScreen').classList.add('hidden');
     $('appShell').classList.remove('hidden');
-    renderStatusAndMaster();
-    populateFormFromState();
-    renderLogs();
+    populateMtnForm();
+    renderStatusAll();
+    renderMtnLogs();
+    switchTab(state.activeTab || 'overview');
     startPolling();
-  }
-
-  function refreshAllStatus(silent, btnEl) {
-    if (!state.apiUrl) return;
-    if (btnEl) setBtnBusy(btnEl, true, 'Mengecek...');
-    callGas('getMaintenanceStatus', [], function(res) {
-      if (btnEl) setBtnBusy(btnEl, false);
-      if (!res.ok || !res.data) {
-        if (!silent) showToast((res && res.error) || 'Gagal memuat status server.', 'error');
-        return;
-      }
-      var d = res.data;
-      if (d.maintenance) state.maintenance = d.maintenance;
-      state.integrationActive = d.integrationActive !== false;
-      state.hasGithubSync = !!d.hasGithubSync;
-      if (d.githubRepo) state.githubRepo = d.githubRepo;
-      renderStatusAndMaster();
-      if (!silent) showToast('Status diperbarui (' + res.ms + ' ms).', 'ok');
-    });
-    if (state.token) {
-      callGas('getMaintenanceLog', [state.token, ''], function(lRes) {
-        if (lRes.ok && lRes.data && Array.isArray(lRes.data.logs)) {
-          state.logs = lRes.data.logs;
-          renderLogs();
-        }
-      });
-    }
+    loadSettingsData();
+    loadPinsAndLogs();
+    loadDownloaderApis();
   }
 
   function startPolling() {
     stopPolling();
-    if (state.previewTimer) clearInterval(state.previewTimer);
-    state.previewTimer = setInterval(renderPreview, 1000);
+    if (state.clockTimer) clearInterval(state.clockTimer);
+    tickClockAndPreview();
+    state.clockTimer = setInterval(tickClockAndPreview, 1000);
     state.pollTimer = setInterval(function() {
       if (document.visibilityState === 'hidden' || state.pollBusy || !state.apiUrl) return;
       state.pollBusy = true;
       callGas('getMaintenanceStatus', [], function(res) {
         state.pollBusy = false;
         if (!res.ok || !res.data) return;
-        var d = res.data;
-        if (d.maintenance) state.maintenance = d.maintenance;
-        state.integrationActive = d.integrationActive !== false;
-        state.hasGithubSync = !!d.hasGithubSync;
-        if (d.githubRepo) state.githubRepo = d.githubRepo;
-        renderStatusAndMaster();
+        if (res.data.maintenance) state.maintenance = res.data.maintenance;
+        state.integrationActive = res.data.integrationActive !== false;
+        state.hasGithubSync = !!res.data.hasGithubSync;
+        if (res.data.githubRepo) state.githubRepo = res.data.githubRepo;
+        renderStatusAll();
       });
+      if (state.token && (state.activeTab === 'overview' || state.activeTab === 'security')) {
+        callGas('listLogAksesPin', [state.token, ''], function(lr) {
+          if (lr.ok && lr.data) {
+            state.pinLogs = {
+              onlineItems: lr.data.onlineItems || [],
+              offlineItems: lr.data.offlineItems || [],
+              onlineCount: lr.data.onlineCount || 0,
+              offlineCount: lr.data.offlineCount || 0
+            };
+            renderPinLogs();
+            renderStatusAll();
+          }
+        });
+      }
     }, 5000);
   }
-
   function stopPolling() {
     if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
   }
@@ -1388,46 +2031,33 @@
     callGas('saveMaintenanceStatus', [payload], function(res) {
       setBtnBusy(btnEl, false);
       if (!res.ok || !res.data) {
-        var msg = (res && res.error) || 'Gagal menyimpan status maintenance.';
-        if (msg.indexOf('PIN Admin') !== -1 || msg.indexOf('UNAUTHORIZED') !== -1) {
-          saveToken('');
-          showLock('Sesi Admin berakhir. Masukkan PIN Admin kembali.');
-          return;
-        }
-        showToast(msg, 'error');
+        showToast((res && res.error) || 'Gagal menyimpan maintenance.', 'error');
         if (onDone) onDone(false);
         return;
       }
-      var d = res.data;
-      if (d.maintenance) state.maintenance = d.maintenance;
-      if (Array.isArray(d.logs)) state.logs = d.logs;
-      renderStatusAndMaster();
-      renderLogs();
-      showToast(d.message || 'Status maintenance diperbarui!', enabledVal ? 'info' : 'ok');
-      if (d.githubSyncError && payload.syncGithub) {
-        showToast('Catatan GitHub: ' + d.githubSyncError, 'info');
-      }
+      if (res.data.maintenance) state.maintenance = res.data.maintenance;
+      if (Array.isArray(res.data.logs)) state.logs = res.data.logs;
+      renderStatusAll();
+      renderMtnLogs();
+      showToast(res.data.message || 'Status maintenance diperbarui!', enabledVal ? 'info' : 'ok');
+      if (res.data.githubSyncError && payload.syncGithub) showToast('Catatan GitHub: ' + res.data.githubSyncError, 'info');
       if (onDone) onDone(true);
     });
   }
 
-  function bindDiscoveryAndLogin() {
-    $('lockApiUrlInput').addEventListener('input', updatePinDots);
+  function bindAll() {
+    // Login & discovery
     $('loginPinInput').addEventListener('input', updatePinDots);
-
-    var keypad = document.querySelector('.keypad');
-    if (keypad) {
-      keypad.addEventListener('click', function(ev) {
-        var btn = ev.target.closest('button[data-key]');
-        if (!btn) return;
-        var k = btn.getAttribute('data-key');
-        var inp = $('loginPinInput');
-        if (k === 'clear') inp.value = '';
-        else if (k === 'del') inp.value = inp.value.slice(0, -1);
-        else if (inp.value.length < 6) inp.value += k;
-        updatePinDots();
-      });
-    }
+    document.querySelector('.keypad').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('button[data-key]');
+      if (!btn) return;
+      var k = btn.getAttribute('data-key');
+      var inp = $('loginPinInput');
+      if (k === 'clear') inp.value = '';
+      else if (k === 'del') inp.value = inp.value.slice(0, -1);
+      else if (inp.value.length < 6) inp.value += k;
+      updatePinDots();
+    });
 
     $('btnLockSaveUrl').addEventListener('click', function() {
       var chk = validateGasUrl($('lockApiUrlInput').value);
@@ -1436,10 +2066,7 @@
       setBtnBusy(btn, true, 'Mengetes...');
       callGas('getMaintenanceStatus', [], function(res) {
         setBtnBusy(btn, false);
-        if (!res.ok) {
-          showToast('URL disimpan, tapi gagal terhubung: ' + res.error, 'error');
-          return;
-        }
+        if (!res.ok) { showToast('Gagal terhubung: ' + res.error, 'error'); return; }
         saveApiUrl(chk.url);
         $('lockDiscoveryMsg').textContent = 'Terhubung ke server utama (' + res.ms + ' ms). Silakan masukkan PIN Admin.';
         $('lockDiscoveryMsg').style.background = '#8CE99A';
@@ -1455,11 +2082,11 @@
         if (res.found && res.cfg && res.cfg.webAppUrl) {
           saveApiUrl(res.cfg.webAppUrl);
           $('lockApiUrlInput').value = res.cfg.webAppUrl;
-          $('lockDiscoveryMsg').textContent = 'Berhasil menemukan server dari GitHub (' + state.githubRepo + '). Silakan masukkan PIN Admin.';
+          $('lockDiscoveryMsg').textContent = 'Ditemukan dari GitHub (' + state.githubRepo + '). Masukkan PIN Admin.';
           $('lockDiscoveryMsg').style.background = '#8CE99A';
-          showToast('Link server ditemukan otomatis!', 'ok');
+          showToast('Link server ditemukan!', 'ok');
         } else {
-          showToast('Belum ditemukan di kotakhub-config.json. Tempel URL /exec secara manual.', 'error');
+          showToast('Belum ada di kotakhub-config.json. Tempel URL /exec manual.', 'error');
           $('lockServerBox').open = true;
         }
       });
@@ -1468,25 +2095,21 @@
     $('loginForm').addEventListener('submit', function(ev) {
       ev.preventDefault();
       $('loginError').classList.add('hidden');
-      var manualUrl = $('lockApiUrlInput').value.trim();
-      if (manualUrl && !state.apiUrl) {
-        var chkM = validateGasUrl(manualUrl);
-        if (!chkM.ok) {
-          $('loginError').textContent = chkM.error;
-          $('loginError').classList.remove('hidden');
-          return;
-        }
-        saveApiUrl(chkM.url);
+      var manual = $('lockApiUrlInput').value.trim();
+      if (manual && !state.apiUrl) {
+        var cm = validateGasUrl(manual);
+        if (!cm.ok) { $('loginError').textContent = cm.error; $('loginError').classList.remove('hidden'); return; }
+        saveApiUrl(cm.url);
       }
       if (!state.apiUrl) {
-        $('loginError').textContent = 'Link Web App Apps Script (/exec) belum ditemukan. Buka bagian "Atur Link Server" di atas.';
+        $('loginError').textContent = 'Link Web App Apps Script (/exec) belum ditemukan.';
         $('loginError').classList.remove('hidden');
         $('lockServerBox').open = true;
         return;
       }
-      var pin = ($('loginPinInput').value || '').trim();
+      var pin = $('loginPinInput').value.trim();
       if (!/^\d{4,6}$/.test(pin)) {
-        $('loginError').textContent = 'Masukkan PIN Admin 4 hingga 6 digit angka.';
+        $('loginError').textContent = 'Masukkan PIN Admin 4-6 digit angka.';
         $('loginError').classList.remove('hidden');
         return;
       }
@@ -1509,21 +2132,73 @@
         $('loginPinInput').value = '';
         updatePinDots();
         showApp();
-        showToast('Berhasil masuk ke Panel Maintenance!', 'ok');
+        showToast('Selamat datang di KotakHub DEV!', 'ok');
       });
     });
-  }
 
-  function bindDashboardEvents() {
-    $('modalCloseBtn').addEventListener('click', closeModal);
-    $('modalBackdrop').addEventListener('click', function(ev) {
-      if (ev.target === $('modalBackdrop')) closeModal();
+    // Shell navigation
+    $('btnMobileMenu').addEventListener('click', function() {
+      $('sidebar').classList.add('is-open');
+      $('sidebarBackdrop').classList.add('is-open');
+    });
+    $('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(function(b) {
+      b.addEventListener('click', function() { switchTab(b.getAttribute('data-tab')); });
+    });
+    document.addEventListener('click', function(ev) {
+      var gt = ev.target.closest('[data-goto]');
+      if (gt) { switchTab(gt.getAttribute('data-goto')); return; }
+
+      var actEl = ev.target.closest('[data-act]');
+      if (!actEl) return;
+      var act = actEl.getAttribute('data-act');
+      var id = actEl.getAttribute('data-id');
+      if (act === 'edit-pin') {
+        var fp = state.pins.find(function(x) { return x.id === id; });
+        if (fp) openPinModal(fp);
+      } else if (act === 'del-pin') {
+        var dp = state.pins.find(function(x) { return x.id === id; });
+        if (!dp) return;
+        openConfirm('HAPUS PIN CUSTOM?', 'Hapus PIN "' + dp.label + '"? Pemakai PIN ini tidak bisa login lagi.', 'Ya, Hapus', 'btn-danger', function(mb) {
+          callGas('deleteAksesPin', [state.token, id], function(res) {
+            setBtnBusy(mb, false); closeModal();
+            if (!res.ok) { showToast(res.error, 'error'); return; }
+            showToast('PIN dihapus.', 'ok');
+            loadPinsAndLogs();
+          });
+        });
+      } else if (act === 'toggle-api') {
+        setBtnBusy(actEl, true, '...');
+        callGas('toggleApiDownloader', [state.token, id], function(res) {
+          setBtnBusy(actEl, false);
+          if (!res.ok) { showToast(res.error, 'error'); return; }
+          showToast('Status API diperbarui.', 'ok');
+          loadDownloaderApis();
+        });
+      } else if (act === 'edit-api') {
+        var ea = state.dlApis.find(function(x) { return x.id === id; });
+        if (ea) openApiModal(ea);
+      } else if (act === 'test-api') {
+        var ta = state.dlApis.find(function(x) { return x.id === id; });
+        if (ta) openTestApiModal(ta);
+      } else if (act === 'del-api') {
+        var da = state.dlApis.find(function(x) { return x.id === id; });
+        if (!da) return;
+        openConfirm('HAPUS API?', 'Hapus API "' + da.nama + '" dari daftar Downloader?', 'Ya, Hapus', 'btn-danger', function(mb) {
+          callGas('deleteApiDownloader', [state.token, id], function(res) {
+            setBtnBusy(mb, false); closeModal();
+            if (!res.ok) { showToast(res.error, 'error'); return; }
+            showToast('API dihapus.', 'ok');
+            loadDownloaderApis();
+          });
+        });
+      }
     });
 
-    $('btnRefreshAll').addEventListener('click', function() { refreshAllStatus(false, this); });
-    $('btnReloadLog').addEventListener('click', function() { refreshAllStatus(false, this); });
-
-    $('btnLogout').addEventListener('click', function() {
+    $('btnRefreshAll').addEventListener('click', function() { refreshAllData(false, this); });
+    $('btnReloadLog').addEventListener('click', function() { refreshAllData(false, this); });
+    $('btnReloadPinLogs').addEventListener('click', function() { var b = this; setBtnBusy(b, true, '...'); loadPinsAndLogs(function() { setBtnBusy(b, false); showToast('Riwayat diperbarui.', 'ok'); }); });
+    $('btnSideLogout').addEventListener('click', function() {
       var tok = state.token;
       saveToken('');
       if (tok && state.apiUrl) callGas('logoutSession', [tok], function() {});
@@ -1531,107 +2206,78 @@
       showToast('Panel berhasil dikunci.', 'info');
     });
 
-    // Live Preview bindings
-    $('inpMtnTitle').addEventListener('input', renderPreview);
-    $('inpMtnMessage').addEventListener('input', renderPreview);
-    $('inpMtnEta').addEventListener('input', renderPreview);
-    $('chkAllowBypass').addEventListener('change', renderPreview);
+    $('modalCloseBtn').addEventListener('click', closeModal);
+    $('modalBackdrop').addEventListener('click', function(ev) { if (ev.target === $('modalBackdrop')) closeModal(); });
 
+    // Maintenance controls
+    ['inpMtnTitle', 'inpMtnMessage', 'inpMtnEta'].forEach(function(id) { $(id).addEventListener('input', renderPreview); });
+    $('chkAllowBypass').addEventListener('change', renderPreview);
     $('btnPvDesktop').addEventListener('click', function() {
       $('pvFrame').classList.remove('is-mobile');
-      $('btnPvDesktop').classList.add('btn-primary');
-      $('btnPvMobile').classList.remove('btn-primary');
+      $('btnPvDesktop').classList.add('btn-primary'); $('btnPvMobile').classList.remove('btn-primary');
     });
     $('btnPvMobile').addEventListener('click', function() {
       $('pvFrame').classList.add('is-mobile');
-      $('btnPvMobile').classList.add('btn-primary');
-      $('btnPvDesktop').classList.remove('btn-primary');
+      $('btnPvMobile').classList.add('btn-primary'); $('btnPvDesktop').classList.remove('btn-primary');
     });
-
-    // Presets
     $('presetChips').addEventListener('click', function(ev) {
-      var btn = ev.target.closest('button[data-preset]');
-      if (!btn) return;
-      var p = PRESETS[btn.getAttribute('data-preset')];
-      if (!p) return;
-      $('inpMtnTitle').value = p.title;
-      $('inpMtnMessage').value = p.message;
-      renderPreview();
-      showToast('Preset "' + btn.textContent + '" diterapkan ke form.', 'info');
+      var b = ev.target.closest('button[data-preset]'); if (!b) return;
+      var p = PRESETS[b.getAttribute('data-preset')]; if (!p) return;
+      $('inpMtnTitle').value = p.title; $('inpMtnMessage').value = p.message; renderPreview();
+      showToast('Preset "' + b.textContent + '" diterapkan.', 'info');
     });
-
-    // ETA Quick chips
     $('etaQuickChips').addEventListener('click', function(ev) {
-      var btn = ev.target.closest('button[data-add-min]');
-      if (!btn) return;
-      var val = btn.getAttribute('data-add-min');
-      if (val === 'clear') {
-        $('inpMtnEta').value = '';
-      } else {
-        var dt = new Date(Date.now() + Number(val) * 60000);
-        var local = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()) +
-          'T' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes());
-        $('inpMtnEta').value = local;
+      var b = ev.target.closest('button[data-add-min]'); if (!b) return;
+      var v = b.getAttribute('data-add-min');
+      if (v === 'clear') $('inpMtnEta').value = '';
+      else {
+        var dt = new Date(Date.now() + Number(v) * 60000);
+        $('inpMtnEta').value = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()) + 'T' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes());
       }
       renderPreview();
     });
-
-    // Quick Toggle Switch
     $('btnQuickToggleMtn').addEventListener('click', function() {
-      var wantEnable = !(state.maintenance && state.maintenance.enabled);
-      if (wantEnable) {
-        openConfirm(
-          'AKTIFKAN MAINTENANCE?',
-          'Semua pengguna non-Admin yang sedang membuka savingiki.my.id akan langsung terpotong ke layar Maintenance secara real-time (judul: "' + ($('inpMtnTitle').value.trim() || 'Sedang Maintenance') + '"). Lanjutkan?',
-          'Ya, Potong Sekarang',
-          'btn-danger',
-          function(modalBtn) {
-            submitMaintenanceUpdate(true, modalBtn, function() { closeModal(); });
-          }
-        );
-      } else {
-        openConfirm(
-          'MATIKAN MAINTENANCE?',
-          'savingiki.my.id akan langsung kembali ONLINE dan bisa diakses semua pengguna dalam beberapa detik. Lanjutkan?',
-          'Ya, Buka Akses Web',
-          'btn-mint',
-          function(modalBtn) {
-            submitMaintenanceUpdate(false, modalBtn, function() { closeModal(); });
-          }
-        );
-      }
-    });
-
-    // Config Form Submit (save with current enabled state)
-    $('mtnConfigForm').addEventListener('submit', function(ev) {
-      ev.preventDefault();
-      var curEnabled = !!(state.maintenance && state.maintenance.enabled);
-      submitMaintenanceUpdate(curEnabled, $('btnSaveMtnConfig'));
-    });
-
-    // Save & Enable immediately
-    $('btnSaveAndEnable').addEventListener('click', function() {
+      var want = !(state.maintenance && state.maintenance.enabled);
       openConfirm(
-        'SIMPAN & AKTIFKAN?',
-        'Simpan pesan ini lalu langsung aktifkan Maintenance Mode di savingiki.my.id?',
-        'Ya, Aktifkan',
-        'btn-danger',
-        function(modalBtn) {
-          submitMaintenanceUpdate(true, modalBtn, function() { closeModal(); });
-        }
+        want ? 'AKTIFKAN MAINTENANCE?' : 'MATIKAN MAINTENANCE?',
+        want ? 'Pengguna non-Admin di savingiki.my.id langsung dialihkan ke layar Maintenance. Panel DEV tetap bebas mengatur semua setting.' : 'savingiki.my.id akan langsung kembali ONLINE.',
+        want ? 'Ya, Aktifkan' : 'Ya, Buka Akses',
+        want ? 'btn-danger' : 'btn-mint',
+        function(mb) { submitMaintenanceUpdate(want, mb, function() { closeModal(); }); }
       );
     });
+    $('mtnConfigForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      submitMaintenanceUpdate(!!(state.maintenance && state.maintenance.enabled), $('btnSaveMtnConfig'));
+    });
+    $('btnSaveAndEnable').addEventListener('click', function() {
+      openConfirm('SIMPAN & AKTIFKAN?', 'Simpan pesan lalu langsung aktifkan Maintenance Mode?', 'Ya, Aktifkan', 'btn-danger', function(mb) {
+        submitMaintenanceUpdate(true, mb, function() { closeModal(); });
+      });
+    });
 
-    // Integration Control
+    // Server & Integration
+    $('btnIntPing').addEventListener('click', function() {
+      var btn = this;
+      setBtnBusy(btn, true, 'Tes...');
+      callGas('pingServer', [state.token, ''], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast('Gagal tes: ' + res.error, 'error'); return; }
+        showToast('Terhubung! (' + res.ms + ' ms, v' + ((res.data && res.data.version) || '-') + ')', 'ok');
+      }, $('intWebAppUrl').value.trim() || state.apiUrl);
+    });
     $('btnIntSaveLocal').addEventListener('click', function() {
       var chk = validateGasUrl($('intWebAppUrl').value);
       if (!chk.ok) { showToast(chk.error, 'error'); return; }
-      saveApiUrl(chk.url);
-      saveRepo($('intGhRepo').value);
-      showToast('URL server disimpan di browser panel ini.', 'ok');
-      refreshAllStatus(false, this);
+      saveApiUrl(chk.url); saveRepo($('intGhRepo').value);
+      showToast('URL disimpan di browser panel ini.', 'ok');
+      refreshAllData(false);
     });
-
+    $('btnCopyAutoUrl').addEventListener('click', function() {
+      var u = $('intWebAppUrl').value.trim() || state.apiUrl;
+      if (!u) { showToast('URL server kosong.', 'error'); return; }
+      copyText(MAIN_SITE_URL + '/?server=' + encodeURIComponent(u));
+    });
     $('intForm').addEventListener('submit', function(ev) {
       ev.preventDefault();
       var chk = validateGasUrl($('intWebAppUrl').value);
@@ -1648,36 +2294,139 @@
         if (!res.ok) { showToast(res.error, 'error'); return; }
         saveApiUrl(chk.url);
         saveRepo((res.data && res.data.githubRepo) || $('intGhRepo').value.trim());
-        state.integrationActive = true;
-        state.hasGithubSync = true;
+        state.integrationActive = true; state.hasGithubSync = true;
         $('intGhToken').value = '';
-        renderStatusAndMaster();
-        showToast((res.data && res.data.message) || 'Integrasi server disinkronkan!', 'ok');
+        renderStatusAll();
+        showToast((res.data && res.data.message) || 'Tersinkron ke semua perangkat!', 'ok');
       }, chk.url);
     });
-
     $('btnIntDisconnect').addEventListener('click', function() {
-      openConfirm(
-        'PUTUSKAN SEMUA PERANGKAT?',
-        'Tindakan ini akan MEMUTUS koneksi database pada semua perangkat savingiki.my.id sekaligus. Jika hanya ingin menutup sementara karena update, gunakan Maintenance Mode saja. Yakin putuskan?',
-        'Ya, Putuskan Semua',
-        'btn-danger',
-        function(modalBtn) {
-          callGas('disconnectGlobalIntegration', [{
-            token: state.token,
-            githubRepo: $('intGhRepo').value.trim() || state.githubRepo,
-            githubToken: $('intGhToken').value.trim()
-          }], function(res) {
-            setBtnBusy(modalBtn, false);
-            closeModal();
-            if (!res.ok) { showToast(res.error, 'error'); return; }
-            state.integrationActive = false;
-            renderStatusAndMaster();
-            showToast((res.data && res.data.message) || 'Integrasi diputuskan di semua perangkat.', 'info');
-          });
-        }
-      );
+      openConfirm('PUTUSKAN SEMUA PERANGKAT?', 'Koneksi database di seluruh HP/Laptop savingiki.my.id akan diputus serentak.', 'Ya, Putuskan Semua', 'btn-danger', function(mb) {
+        callGas('disconnectGlobalIntegration', [{
+          token: state.token,
+          githubRepo: $('intGhRepo').value.trim() || state.githubRepo,
+          githubToken: $('intGhToken').value.trim()
+        }], function(res) {
+          setBtnBusy(mb, false); closeModal();
+          if (!res.ok) { showToast(res.error, 'error'); return; }
+          state.integrationActive = false; renderStatusAll();
+          showToast((res.data && res.data.message) || 'Integrasi diputuskan.', 'info');
+        });
+      });
     });
+
+    // Security & Profile
+    $('settingsForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var btn = $('btnSaveSettings');
+      setBtnBusy(btn, true, 'Menyimpan...');
+      callGas('saveSettings', [state.token, {
+        appName: $('setAppName').value.trim(),
+        ownerName: $('setOwnerName').value.trim(),
+        currency: $('setCurrency').value.trim() || 'Rp'
+      }], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        showToast((res.data && res.data.message) || 'Profil disimpan!', 'ok');
+        loadSettingsData();
+      });
+    });
+    $('changePinForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var btn = $('btnChangePin');
+      setBtnBusy(btn, true, 'Memperbarui...');
+      callGas('changePin', [state.token, $('oldPinInput').value.trim(), $('newPinInput').value.trim(), $('confirmNewPinInput').value.trim()], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        $('changePinForm').reset();
+        showToast((res.data && res.data.message) || 'PIN Admin diperbarui!', 'ok');
+      });
+    });
+    $('btnAddCustomPin').addEventListener('click', function() { openPinModal(null); });
+    document.querySelectorAll('[data-logtab]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        state.logTab = b.getAttribute('data-logtab');
+        document.querySelectorAll('[data-logtab]').forEach(function(x) { x.classList.toggle('active', x === b); });
+        renderPinLogs();
+      });
+    });
+
+    // OCR & APIs
+    $('receiptModeForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var ch = document.querySelector('#receiptModeForm input[name="receiptOcrMode"]:checked');
+      var btn = $('btnSaveReceiptMode');
+      setBtnBusy(btn, true, 'Menyimpan...');
+      callGas('saveReceiptOcrMode', [state.token, ch ? ch.value : 'drive'], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        showToast((res.data && res.data.message) || 'Mode scan disimpan!', 'ok');
+        loadSettingsData();
+      });
+    });
+    $('geminiKeyForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var kv = $('geminiKeyInput').value.trim();
+      if (!kv) { showToast('Masukkan Gemini API Key.', 'error'); return; }
+      var btn = $('btnSaveGeminiKey');
+      setBtnBusy(btn, true, 'Menyimpan...');
+      callGas('saveGeminiApiKey', [state.token, kv], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        $('geminiKeyInput').value = '';
+        showToast((res.data && res.data.message) || 'API Key tersimpan!', 'ok');
+        loadSettingsData();
+      });
+    });
+    $('btnDelGeminiKey').addEventListener('click', function() {
+      openConfirm('HAPUS GEMINI API KEY?', 'Hapus Gemini API Key dari server? Drive OCR gratis tetap berjalan normal.', 'Ya, Hapus', 'btn-danger', function(mb) {
+        callGas('deleteGeminiApiKey', [state.token], function(res) {
+          setBtnBusy(mb, false); closeModal();
+          if (!res.ok) { showToast(res.error, 'error'); return; }
+          showToast('API Key dihapus.', 'ok');
+          loadSettingsData();
+        });
+      });
+    });
+    $('btnAddDlApi').addEventListener('click', function() { openApiModal(null); });
+
+    // Database & Drive
+    $('btnSaveDriveFolder').addEventListener('click', function() {
+      var btn = this;
+      setBtnBusy(btn, true, 'Menyimpan...');
+      callGas('saveCustomDriveFolder', [state.token, $('customDriveFolderInp').value.trim()], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        showToast((res.data && res.data.message) || 'Folder Drive diperbarui!', 'ok');
+        loadSettingsData();
+      });
+    });
+    $('btnRunMigrate').addEventListener('click', function() {
+      var btn = this; setBtnBusy(btn, true, 'Mengecek...');
+      callGas('runSafeMigrate', [state.token], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        showToast((res.data && res.data.message) || 'Struktur database aman!', 'ok');
+        loadSettingsData();
+      });
+    });
+    $('btnSyncDriveNow').addEventListener('click', function() {
+      var btn = this; setBtnBusy(btn, true, 'Merapikan...');
+      callGas('syncDriveAndOrganize', [state.token, true], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        showToast((res.data && res.data.message) || 'Drive berhasil dirapikan!', 'ok');
+      });
+    });
+    $('btnEnableDriveTrigger').addEventListener('click', function() {
+      var btn = this; setBtnBusy(btn, true, 'Mengaktifkan...');
+      callGas('setupDriveAutoSyncTrigger', [state.token], function(res) {
+        setBtnBusy(btn, false);
+        if (!res.ok) { showToast(res.error, 'error'); return; }
+        showToast((res.data && res.data.message) || 'Auto-sinkron Drive aktif!', 'ok');
+      });
+    });
+    $('btnClearPanelCache').addEventListener('click', function() { refreshAllData(false, this); });
   }
 
   function boot() {
@@ -1688,16 +2437,12 @@
     renderPreview();
 
     function tryAutoSession() {
-      if (!state.apiUrl || !state.token) {
-        showLock('');
-        return;
-      }
+      if (!state.apiUrl || !state.token) { showLock(''); return; }
       callGas('getMaintenanceLog', [state.token, ''], function(res) {
         if (res.ok && res.data) {
           if (res.data.maintenance) state.maintenance = res.data.maintenance;
           if (Array.isArray(res.data.logs)) state.logs = res.data.logs;
           showApp();
-          refreshAllStatus(true);
         } else {
           saveToken('');
           showLock('');
@@ -1717,12 +2462,12 @@
       if (res.found && res.cfg && res.cfg.webAppUrl) {
         saveApiUrl(res.cfg.webAppUrl);
         $('lockApiUrlInput').value = res.cfg.webAppUrl;
-        $('lockDiscoveryMsg').textContent = 'Terhubung otomatis ke server utama dari GitHub (' + state.githubRepo + ').';
+        $('lockDiscoveryMsg').textContent = 'Terhubung otomatis dari GitHub (' + state.githubRepo + ').';
         $('lockDiscoveryMsg').style.background = '#8CE99A';
         if (res.cfg.maintenance) state.maintenance = res.cfg.maintenance;
         tryAutoSession();
       } else {
-        $('lockDiscoveryMsg').textContent = 'Link server belum ditemukan otomatis. Tempel URL Web App (/exec) utama di bawah.';
+        $('lockDiscoveryMsg').textContent = 'Link server belum ditemukan otomatis. Tempel URL Web App (/exec) di bawah.';
         $('lockDiscoveryMsg').style.background = '#FFE066';
         $('lockServerBox').open = true;
         showLock('');
@@ -1730,8 +2475,7 @@
     });
   }
 
-  bindDiscoveryAndLogin();
-  bindDashboardEvents();
+  bindAll();
   boot();
 })();
   </script>
