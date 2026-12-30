@@ -1670,6 +1670,16 @@
     renderPreview();
   }
 
+  function syncMtnFormLive() {
+    var m = state.maintenance || {};
+    var ae = document.activeElement;
+    if (ae !== $('inpMtnTitle')) $('inpMtnTitle').value = m.title || 'Sedang Maintenance';
+    if (ae !== $('inpMtnMessage')) $('inpMtnMessage').value = m.message || 'Website sedang dalam perbaikan dan pembaruan fitur. Mohon tunggu sebentar ya!';
+    if (ae !== $('inpMtnEta')) $('inpMtnEta').value = toDatetimeLocalVal(m.etaIso || '');
+    $('chkAllowBypass').checked = m.allowAdminBypass !== false;
+    renderPreview();
+  }
+
   function renderMtnLogs() {
     var wrap = $('logList');
     if (!wrap) return;
@@ -2159,10 +2169,25 @@
       callGas('getMaintenanceStatus', [], function(res) {
         state.pollBusy = false;
         if (!res.ok || !res.data) return;
-        if (res.data.maintenance) state.maintenance = res.data.maintenance;
+        var prevMtnSig = JSON.stringify(state.maintenance || {});
+        var nextMtn = res.data.maintenance || null;
+        var nextMtnSig = JSON.stringify(nextMtn || {});
+        var mtnChanged = !!nextMtn && (nextMtnSig !== prevMtnSig);
+        if (nextMtn) state.maintenance = nextMtn;
         state.integrationActive = res.data.integrationActive !== false;
         state.hasGithubSync = !!res.data.hasGithubSync;
         if (res.data.githubRepo) state.githubRepo = res.data.githubRepo;
+        if (mtnChanged) {
+          syncMtnFormLive();
+          if (state.token) {
+            callGas('getMaintenanceLog', [state.token], function(lrM) {
+              if (lrM.ok && lrM.data && Array.isArray(lrM.data.logs)) {
+                state.logs = lrM.data.logs;
+                renderMtnLogs();
+              }
+            });
+          }
+        }
         renderStatusAll();
       });
       if (state.token && (state.activeTab === 'overview' || state.activeTab === 'security')) {
@@ -2179,7 +2204,7 @@
           }
         });
       }
-    }, 5000);
+    }, 3000);
   }
   function stopPolling() {
     if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
