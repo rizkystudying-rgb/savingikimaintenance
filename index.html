@@ -937,6 +937,51 @@
               </div>
             </details>
           </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">BOT TELEGRAM (REMOTE CONTROL)</h2>
+                <p class="form-hint mt-6">Kontrol <strong>Maintenance Mode</strong>, cek siapa yang <strong>Online</strong>, &amp; terima <strong>Alert Login PIN Custom</strong> langsung dari chat Telegram lengkap dengan tombol klik otomatis.</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span id="tgStatusBadge" class="badge">Belum Diset</span>
+                <span id="tgTokBadge" class="badge badge-blue">Token: -</span>
+              </div>
+            </div>
+            <form id="tgForm" class="form-grid">
+              <div class="field">
+                <label for="tgBotToken">Bot Token (dari @BotFather)</label>
+                <input id="tgBotToken" class="input mono" type="password" placeholder="123456789:AAH... (kosongkan jika sudah tersimpan)">
+              </div>
+              <div class="field">
+                <label for="tgChatId">Admin Chat ID (dari @userinfobot) *</label>
+                <input id="tgChatId" class="input mono" type="text" inputmode="numeric" placeholder="Contoh: 987654321">
+              </div>
+              <div class="form-full">
+                <label class="switch-row" for="tgAlertLogin">
+                  <div>
+                    <strong style="font-size:12.5px;">Alert Login PIN Custom ke Telegram</strong>
+                    <div class="form-hint">Kirim notif otomatis (nama PIN, perangkat, IP &amp; lokasi) setiap ada perangkat lain login.</div>
+                  </div>
+                  <input type="checkbox" id="tgAlertLogin" checked>
+                </label>
+              </div>
+              <div class="form-full" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" id="btnTgSaveAndHook" class="btn btn-mint btn-sm">Simpan &amp; Pasang Webhook</button>
+                <button type="button" id="btnTgTest" class="btn btn-blue btn-sm">Kirim Tes Pesan</button>
+                <button type="button" id="btnTgDisconnect" class="btn btn-danger btn-sm">Putus Webhook</button>
+              </div>
+            </form>
+            <details class="help-box mt-12">
+              <summary>Panduan cepat 3 langkah (Token &amp; Chat ID aman di server)</summary>
+              <div class="form-hint mt-8" style="color:var(--ink);line-height:1.6;">
+                1. Cari <strong>@BotFather</strong> &rarr; <code>/newbot</code> &rarr; salin <strong>Bot Token</strong>.<br>
+                2. Cari <strong>@userinfobot</strong> &rarr; klik <strong>Start</strong> &rarr; salin angka <strong>Id</strong> ke kolom Admin Chat ID.<br>
+                3. Buka <strong>bot baru Anda</strong> &rarr; klik <strong>Start</strong> 1x, lalu tekan <strong>Simpan &amp; Pasang Webhook</strong> di atas. Tombol menu <code>/maint</code> &amp; <code>/status</code> langsung muncul otomatis di Telegram!
+              </div>
+            </details>
+          </div>
         </section>
 
         <!-- ================= TAB 4: PROFIL & KEAMANAN ================= -->
@@ -1850,6 +1895,24 @@
     box.innerHTML = fHtml;
   }
 
+  function loadTelegramConfig() {
+    if (!state.token || !state.apiUrl) return;
+    callGas('getTelegramConfig', [state.token], function(res) {
+      if (!res.ok || !res.data) return;
+      var d = res.data;
+      if ($('tgStatusBadge')) {
+        $('tgStatusBadge').className = 'badge ' + (d.webhookSet ? 'badge-mint' : (d.hasToken ? 'badge-yellow' : ''));
+        $('tgStatusBadge').textContent = d.webhookSet ? 'Webhook Aktif' : (d.hasToken ? 'Belum Pasang Webhook' : 'Belum Diset');
+      }
+      if ($('tgTokBadge')) {
+        $('tgTokBadge').className = 'badge ' + (d.hasToken ? 'badge-mint' : 'badge-blue');
+        $('tgTokBadge').textContent = d.hasToken ? ('Token: ' + (d.tokenMask || 'Tersimpan')) : 'Token: Kosong';
+      }
+      if ($('tgChatId') && document.activeElement !== $('tgChatId')) $('tgChatId').value = d.chatId || '';
+      if ($('tgAlertLogin')) $('tgAlertLogin').checked = d.alertLogin !== false;
+    });
+  }
+
   /* Data Loaders */
   function loadSettingsData(cb) {
     if (!state.token || !state.apiUrl) { if (cb) cb(); return; }
@@ -1861,6 +1924,7 @@
         renderSettingsForms();
         renderStatusAll();
       }
+      loadTelegramConfig();
       if (cb) cb();
     });
   }
@@ -2428,6 +2492,59 @@
         });
       });
     });
+
+    // Telegram Bot Remote Control
+    if ($('tgForm')) {
+      $('tgForm').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var btn = $('btnTgSaveAndHook');
+        setBtnBusy(btn, true, 'Memasang...');
+        callGas('saveTelegramConfig', [state.token, {
+          botToken: $('tgBotToken').value.trim(),
+          chatId: $('tgChatId').value.trim(),
+          alertLogin: !!$('tgAlertLogin').checked
+        }], function(resSave) {
+          if (!resSave.ok) {
+            setBtnBusy(btn, false);
+            showToast(resSave.error || 'Gagal menyimpan konfigurasi Telegram.', 'error');
+            return;
+          }
+          $('tgBotToken').value = '';
+          callGas('setupTelegramWebhook', [state.token, state.apiUrl], function(resHook) {
+            setBtnBusy(btn, false);
+            loadTelegramConfig();
+            if (!resHook.ok) {
+              showToast(resHook.error || 'Gagal memasang webhook.', 'error');
+              return;
+            }
+            showToast((resHook.data && resHook.data.message) || 'Webhook Telegram aktif!', 'ok');
+          });
+        });
+      });
+    }
+    if ($('btnTgTest')) {
+      $('btnTgTest').addEventListener('click', function() {
+        var btn = this;
+        setBtnBusy(btn, true, 'Mengirim...');
+        callGas('testTelegramMessage', [state.token], function(res) {
+          setBtnBusy(btn, false);
+          if (!res.ok) { showToast(res.error || 'Gagal kirim pesan tes.', 'error'); return; }
+          showToast((res.data && res.data.message) || 'Pesan tes terkirim!', 'ok');
+        });
+      });
+    }
+    if ($('btnTgDisconnect')) {
+      $('btnTgDisconnect').addEventListener('click', function() {
+        openConfirm('PUTUS WEBHOOK TELEGRAM?', 'Tombol remote control di Telegram akan berhenti merespons sampai dipasang ulang.', 'Ya, Putuskan', 'btn-danger', function(mb) {
+          callGas('removeTelegramWebhook', [state.token], function(res) {
+            setBtnBusy(mb, false); closeModal();
+            loadTelegramConfig();
+            if (!res.ok) { showToast(res.error || 'Gagal memutus webhook.', 'error'); return; }
+            showToast((res.data && res.data.message) || 'Webhook diputuskan.', 'info');
+          });
+        });
+      });
+    }
 
     // Security & Profile
     $('settingsForm').addEventListener('submit', function(ev) {
