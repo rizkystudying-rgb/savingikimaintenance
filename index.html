@@ -1060,7 +1060,7 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">KELOLA API DOWNLOADER (MP3 / MP4 / PDF / CUSTOM)</h2>
+                <h2 class="card-title">KELOLA API DOWNLOADER (MP3 / MP4 / CUSTOM)</h2>
                 <p class="form-hint mt-6">Dipindahkan penuh dari web utama. Header / API Key disimpan aman di server (<code>ScriptProperties</code>) &amp; langsung aktif di menu <strong>Downloader</strong> pada <strong>savingiki.my.id</strong>.</p>
               </div>
               <button type="button" id="btnAddDlApi" class="btn btn-mint btn-sm">+ Tambah API</button>
@@ -1748,8 +1748,7 @@
     FACEBOOK: { label: 'Facebook', tone: 'tone-blue', logo: 'facebook' },
     TWITTER: { label: 'X / Twitter', tone: 'tone-cream', logo: 'twitter' },
     PINTEREST: { label: 'Pinterest', tone: 'tone-peach', logo: 'pinterest' },
-    AIO: { label: 'AIO / Lainnya', tone: 'tone-lilac', logo: 'link' },
-    PDF: { label: 'PDF', tone: 'tone-yellow', logo: 'link' }
+    AIO: { label: 'AIO / Lainnya', tone: 'tone-lilac', logo: 'link' }
   };
 
   function getApiFolderMeta(kat) {
@@ -1767,7 +1766,7 @@
 
     // Kelompokkan per folder/kategori
     var groups = {};
-    var orderPref = ['MP3', 'MP4', 'TIKTOK', 'INSTAGRAM', 'FACEBOOK', 'TWITTER', 'PINTEREST', 'AIO', 'PDF'];
+    var orderPref = ['MP3', 'MP4', 'TIKTOK', 'INSTAGRAM', 'FACEBOOK', 'TWITTER', 'PINTEREST', 'AIO'];
     for (var gi = 0; gi < state.dlApis.length; gi++) {
       var ga = state.dlApis[gi];
       var gk = String(ga.kategori || 'LAINNYA').toUpperCase();
@@ -1987,7 +1986,7 @@
     var body =
       '<form id="dlApiForm"><div class="form-grid">' +
         '<div class="field form-full"><label for="daNama">Nama API / Layanan *</label><input id="daNama" class="input" required value="' + esc(isEdit ? editItem.nama : '') + '" placeholder="Contoh: Izuka (YT MP4)"></div>' +
-        '<div class="field"><label for="daKat">Kategori / Folder * (bebas ketik)</label><input id="daKat" class="input" required list="daKatPresets" value="' + esc(defKat) + '" placeholder="MP3 / MP4 / TIKTOK / PDF"><datalist id="daKatPresets"><option value="MP3"><option value="MP4"><option value="TIKTOK"><option value="INSTAGRAM"><option value="FACEBOOK"><option value="TWITTER"><option value="PINTEREST"><option value="AIO"><option value="PDF"></datalist></div>' +
+        '<div class="field"><label for="daKat">Kategori / Folder * (bebas ketik)</label><input id="daKat" class="input" required list="daKatPresets" value="' + esc(defKat) + '" placeholder="MP3 / MP4 / TIKTOK / IG"><datalist id="daKatPresets"><option value="MP3"><option value="MP4"><option value="TIKTOK"><option value="INSTAGRAM"><option value="FACEBOOK"><option value="TWITTER"><option value="PINTEREST"><option value="AIO"></datalist></div>' +
         '<div class="field"><label for="daStatus">Status</label><select id="daStatus" class="select"><option value="Aktif"' + (!isEdit || editItem.status === 'Aktif' ? ' selected' : '') + '>Aktif</option><option value="Nonaktif"' + (isEdit && editItem.status === 'Nonaktif' ? ' selected' : '') + '>Nonaktif</option></select></div>' +
         '<div class="field form-full"><label for="daEndpoint">Endpoint URL ' + (isBuiltin ? '(opsional untuk bawaan)' : '*') + '</label><input id="daEndpoint" class="input mono" ' + (isBuiltin ? '' : 'required ') + 'type="url" value="' + esc(isEdit ? (editItem.endpointUrl || '') : '') + '" placeholder="https://my.izuka-api.xyz/api/downloader/ytmp4"></div>' +
         '<div class="field"><label for="daMethod">Method HTTP</label><select id="daMethod" class="select"><option value="GET"' + (!isEdit || editItem.method === 'GET' ? ' selected' : '') + '>GET</option><option value="POST"' + (isEdit && editItem.method === 'POST' ? ' selected' : '') + '>POST</option></select></div>' +
