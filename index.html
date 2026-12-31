@@ -941,8 +941,8 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">BOT TELEGRAM (REMOTE CONTROL)</h2>
-                <p class="form-hint mt-6">Kontrol <strong>Maintenance Mode</strong>, cek siapa yang <strong>Online</strong>, &amp; terima <strong>Alert Login PIN Custom</strong> langsung dari chat Telegram lengkap dengan tombol klik otomatis.</p>
+                <h2 class="card-title">BOT TELEGRAM #1 (DEV &amp; KEAMANAN)</h2>
+                <p class="form-hint mt-6">Khusus <strong>Maintenance Mode</strong>, <strong>Bypass Admin</strong>, <strong>Cek Perangkat Online</strong>, &amp; <strong>Alert Login PIN Custom + Putuskan Sesi</strong> — dipisah agar chat harian tidak keramean.</p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <span id="tgStatusBadge" class="badge">Belum Diset</span>
@@ -979,6 +979,38 @@
                 1. Cari <strong>@BotFather</strong> &rarr; <code>/newbot</code> &rarr; salin <strong>Bot Token</strong>.<br>
                 2. Cari <strong>@userinfobot</strong> &rarr; klik <strong>Start</strong> &rarr; salin angka <strong>Id</strong> ke kolom Admin Chat ID.<br>
                 3. Buka <strong>bot baru Anda</strong> &rarr; klik <strong>Start</strong> 1x, lalu tekan <strong>Simpan &amp; Pasang Webhook</strong> di atas. Tombol menu <code>/maint</code> &amp; <code>/status</code> langsung muncul otomatis di Telegram!
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">BOT TELEGRAM #2 (ASISTEN HARIAN)</h2>
+                <p class="form-hint mt-6">Khusus <strong>Saldo, Rekap, Tugas, Pemasukan, Transfer, Dompet, Scan Struk &amp; Undo</strong>. Otomatis memakai Admin Chat ID yang sama di atas, dengan panel terpisah agar tidak saling menghapus chat.</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span id="tgDailyStatusBadge" class="badge">Belum Diset</span>
+                <span id="tgDailyTokBadge" class="badge badge-blue">Token: -</span>
+              </div>
+            </div>
+            <form id="tgDailyForm" class="form-grid">
+              <div class="field form-full">
+                <label for="tgDailyBotToken">Bot Token Harian (buat 1 bot baru lagi di @BotFather)</label>
+                <input id="tgDailyBotToken" class="input mono" type="password" placeholder="987654321:AAF... (kosongkan jika sudah tersimpan)">
+              </div>
+              <div class="form-full" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" id="btnTgDailySaveAndHook" class="btn btn-mint btn-sm">Simpan &amp; Pasang Webhook Daily</button>
+                <button type="button" id="btnTgDailyTest" class="btn btn-blue btn-sm">Kirim Tes Pesan</button>
+                <button type="button" id="btnTgDailyDisconnect" class="btn btn-danger btn-sm">Putus Webhook</button>
+              </div>
+            </form>
+            <details class="help-box mt-12">
+              <summary>Panduan cepat 3 langkah Bot #2 (Otomatis pakai Chat ID sama)</summary>
+              <div class="form-hint mt-8" style="color:var(--ink);line-height:1.6;">
+                1. Buat 1 bot kedua di <strong>@BotFather</strong> &rarr; <code>/newbot</code> (mis. <em>KotakHub Daily</em>) &rarr; salin tokennya.<br>
+                2. Buka bot kedua &rarr; klik <strong>Start</strong> 1x.<br>
+                3. Tempel token di kolom atas &rarr; tekan <strong>Simpan &amp; Pasang Webhook Daily</strong>. Rekap terjadwal otomatis pindah ke Bot #2!
               </div>
             </details>
           </div>
@@ -1921,6 +1953,18 @@
       if ($('tgChatId') && document.activeElement !== $('tgChatId')) $('tgChatId').value = d.chatId || '';
       if ($('tgAlertLogin')) $('tgAlertLogin').checked = d.alertLogin !== false;
     });
+    callGas('getTelegramDailyConfig', [state.token], function(res) {
+      if (!res.ok || !res.data) return;
+      var d = res.data;
+      if ($('tgDailyStatusBadge')) {
+        $('tgDailyStatusBadge').className = 'badge ' + (d.webhookSet ? 'badge-mint' : (d.hasToken ? 'badge-yellow' : ''));
+        $('tgDailyStatusBadge').textContent = d.webhookSet ? 'Webhook Aktif' : (d.hasToken ? 'Belum Pasang Webhook' : 'Belum Diset');
+      }
+      if ($('tgDailyTokBadge')) {
+        $('tgDailyTokBadge').className = 'badge ' + (d.hasToken ? 'badge-mint' : 'badge-blue');
+        $('tgDailyTokBadge').textContent = d.hasToken ? ('Token: ' + (d.tokenMask || 'Tersimpan')) : 'Token: Kosong';
+      }
+    });
   }
 
   /* Data Loaders */
@@ -2566,6 +2610,57 @@
             loadTelegramConfig();
             if (!res.ok) { showToast(res.error || 'Gagal memutus webhook.', 'error'); return; }
             showToast((res.data && res.data.message) || 'Webhook diputuskan.', 'info');
+          });
+        });
+      });
+    }
+
+    // Telegram Bot #2 (Asisten Harian)
+    if ($('tgDailyForm')) {
+      $('tgDailyForm').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var btn = $('btnTgDailySaveAndHook');
+        setBtnBusy(btn, true, 'Memasang...');
+        callGas('saveTelegramDailyConfig', [state.token, {
+          botToken: $('tgDailyBotToken').value.trim()
+        }], function(resSave) {
+          if (!resSave.ok) {
+            setBtnBusy(btn, false);
+            showToast(resSave.error || 'Gagal menyimpan token Bot #2.', 'error');
+            return;
+          }
+          $('tgDailyBotToken').value = '';
+          callGas('setupTelegramDailyWebhook', [state.token, state.apiUrl], function(resHook) {
+            setBtnBusy(btn, false);
+            loadTelegramConfig();
+            if (!resHook.ok) {
+              showToast(resHook.error || 'Gagal memasang webhook Bot #2.', 'error');
+              return;
+            }
+            showToast((resHook.data && resHook.data.message) || 'Webhook Bot #2 aktif!', 'ok');
+          });
+        });
+      });
+    }
+    if ($('btnTgDailyTest')) {
+      $('btnTgDailyTest').addEventListener('click', function() {
+        var btn = this;
+        setBtnBusy(btn, true, 'Mengirim...');
+        callGas('testTelegramDailyMessage', [state.token], function(res) {
+          setBtnBusy(btn, false);
+          if (!res.ok) { showToast(res.error || 'Gagal kirim pesan tes Bot #2.', 'error'); return; }
+          showToast((res.data && res.data.message) || 'Pesan tes Bot #2 terkirim!', 'ok');
+        });
+      });
+    }
+    if ($('btnTgDailyDisconnect')) {
+      $('btnTgDailyDisconnect').addEventListener('click', function() {
+        openConfirm('PUTUS WEBHOOK BOT #2 (HARIAN)?', 'Bot Asisten Harian akan berhenti merespons sampai dipasang ulang.', 'Ya, Putuskan', 'btn-danger', function(mb) {
+          callGas('removeTelegramDailyWebhook', [state.token], function(res) {
+            setBtnBusy(mb, false); closeModal();
+            loadTelegramConfig();
+            if (!res.ok) { showToast(res.error || 'Gagal memutus webhook Bot #2.', 'error'); return; }
+            showToast((res.data && res.data.message) || 'Webhook Bot #2 diputuskan.', 'info');
           });
         });
       });
