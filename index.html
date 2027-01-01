@@ -1342,8 +1342,8 @@
   function validateGasUrl(raw) {
     var s = String(raw || '').trim();
     if (!s) return { ok: false, error: 'URL Web App Apps Script tidak boleh kosong.' };
-    if (!/^https:\/\/script\.google\.com\//i.test(s) && !/^https:\/\/script\.googleusercontent\.com\//i.test(s)) {
-      return { ok: false, error: 'URL harus berasal dari Google Apps Script (https://script.google.com/macros/s/.../exec).' };
+    if (!/^https:\/\/script\.google\.com\//i.test(s) && !/^https:\/\/script\.googleusercontent\.com\//i.test(s) && !/^https:\/\/[^/]+\.vercel\.app(\/|$)/i.test(s)) {
+      return { ok: false, error: 'URL harus berasal dari Google Apps Script (/exec) atau Vercel API (https://...vercel.app/api/rpc).' };
     }
     return { ok: true, url: s };
   }
