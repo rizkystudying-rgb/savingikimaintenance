@@ -941,6 +941,17 @@
           <div class="card">
             <div class="card-head">
               <div>
+                <h2 class="card-title">BACKUP DATA EXCEL (.XLSX)</h2>
+                <p class="form-hint mt-6">Unduh cadangan bersih <strong>27 tab data pribadi</strong> langsung dari Supabase (tanpa PIN, API Key, maupun secret).</p>
+              </div>
+              <button type="button" id="btnBackupXlsx" class="btn btn-mint btn-sm">Download Backup .xlsx</button>
+            </div>
+            <div id="backupXlsxStatus" class="form-hint" style="color:var(--ink-soft);">Aman disimpan ke komputer / Google Drive kapan saja.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
                 <h2 class="card-title">BOT TELEGRAM #1 (DEV &amp; KEAMANAN)</h2>
                 <p class="form-hint mt-6">Khusus <strong>Maintenance Mode</strong>, <strong>Bypass Admin</strong>, <strong>Cek Perangkat Online</strong>, &amp; <strong>Alert Login PIN Custom + Putuskan Sesi</strong> — dipisah agar chat harian tidak keramean.</p>
               </div>
@@ -2820,6 +2831,44 @@
       });
     });
     $('btnClearPanelCache').addEventListener('click', function() { refreshAllData(false, this); });
+    if ($('btnBackupXlsx')) {
+      $('btnBackupXlsx').addEventListener('click', function() {
+        var btn = this;
+        var st = $('backupXlsxStatus');
+        setBtnBusy(btn, true, 'Menyiapkan .xlsx...');
+        if (st) st.textContent = 'Mengambil 27 tab data dari Supabase...';
+        callGas('exportCleanBackupXlsx', [state.token, ''], function(res) {
+          setBtnBusy(btn, false);
+          if (!res.ok || !res.data || !res.data.base64) {
+            var errMsg = (res && res.error) || 'Gagal membuat file backup.';
+            if (st) st.textContent = errMsg;
+            showToast(errMsg, 'error');
+            return;
+          }
+          try {
+            var b64 = res.data.base64;
+            var bin = atob(b64);
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            var blob = new Blob([bytes], { type: res.data.mimetype || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = res.data.fileName || 'kotakhub-backup.xlsx';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
+            var okTxt = res.data.message || ('Backup ' + a.download + ' berhasil diunduh.');
+            if (st) st.textContent = okTxt;
+            showToast(okTxt, 'ok');
+          } catch (eDl) {
+            if (st) st.textContent = 'Gagal memproses unduhan: ' + (eDl.message || eDl);
+            showToast('Gagal memproses file backup.', 'error');
+          }
+        });
+      });
+    }
   }
 
   function boot() {
